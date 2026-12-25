@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26 03:46:58 +0800",
+  "generated_at": "2026-12-26 04:50:56 +0800",
   "cloudkit_hard_limit": 900000,
   "cloudkit_safe_limit": 750000,
   "sets": {
@@ -46,20 +46,20 @@
     "Pinned-Proxy": {
       "name": "主力 · 固定",
       "routing": 0,
-      "raw_merged_count": 88,
+      "raw_merged_count": 130,
       "conflict_dedup_removed": 0,
       "trie_suffix_pruned": 12,
       "cidr_collapsed": 0,
-      "final_rules": 67,
+      "final_rules": 109,
       "types": {
-        "2": 66,
-        "4": 1
+        "2": 107,
+        "4": 2
       },
-      "file_bytes": 31392,
+      "file_bytes": 32012,
       "icon_light_bytes": 11215,
       "icon_dark_bytes": 11070,
-      "est_zpayload_bytes": 32508,
-      "cloudkit_headroom_bytes": 867492
+      "est_zpayload_bytes": 33870,
+      "cloudkit_headroom_bytes": 866130
     },
     "Reject-All": {
       "name": "拦截 · 净化",
@@ -106,23 +106,23 @@
     "Global-Proxy": {
       "name": "代理 · 国际补充",
       "routing": 0,
-      "raw_merged_count": 438,
-      "conflict_dedup_removed": 33,
+      "raw_merged_count": 431,
+      "conflict_dedup_removed": 58,
       "trie_suffix_pruned": 0,
       "cidr_collapsed": 3,
-      "final_rules": 398,
+      "final_rules": 366,
       "types": {
         "0": 24,
         "1": 11,
-        "2": 357,
+        "2": 326,
         "3": 4,
-        "4": 2
+        "4": 1
       },
-      "file_bytes": 39872,
+      "file_bytes": 39404,
       "icon_light_bytes": 12165,
       "icon_dark_bytes": 12331,
-      "est_zpayload_bytes": 46912,
-      "cloudkit_headroom_bytes": 853088
+      "est_zpayload_bytes": 45881,
+      "cloudkit_headroom_bytes": 854119
     }
   }
 }

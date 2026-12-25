@@ -5,10 +5,10 @@ Zero external dependencies (Python 3.9+ standard library only).
 Produces 6 compact, high-cohesion rule sets tuned for Anywhere 3.1+:
   1. AI-Suite.arrs      (Tier 2, pinned to AI node, includes Meta & AI processes)
   2. Drive-Suite.arrs   (Tier 2, pinned to dedicated Google Drive node)
-  3. Pinned-Proxy.arrs  (Tier 2, pinned to primary fixed node: AppleProxy/GitHub/Notion)
+  3. Pinned-Proxy.arrs  (Tier 2, pinned to primary fixed node: AppleProxy/GitHub/Notion/Z-Library)
   4. Reject-All.arrs    (Tier 2, routing=2 REJECT, includes active module Reject sets)
   5. Direct-All.arrs    (Tier 2, routing=1 DIRECT, Apple/Gov/Edu/Law/CN/Apps)
-  6. Global-Proxy.arrs  (Tier 3, routing=0 Default, MS/CF/TG-IPv6/Scholar/Z-Lib)
+  6. Global-Proxy.arrs  (Tier 3, routing=0 Default, MS/CF/TG-IPv6/Scholar)
 
 All outputs are guaranteed to:
 - Have zero exact-key conflicts across Tier 2 sets.
@@ -133,7 +133,7 @@ SET_META = {
     "Pinned-Proxy": {
         "name": "主力 · 固定",
         "routing": 0,
-        "description": "AppleProxy (保留 apple.news) / GitHub (精确无关键词) / Notion (含进程锁)",
+        "description": "AppleProxy (保留 apple.news) / GitHub (精确无关键词) / Notion / Z-Library (含进程锁)",
     },
     "Reject-All": {
         "name": "拦截 · 净化",
@@ -148,7 +148,7 @@ SET_META = {
     "Global-Proxy": {
         "name": "代理 · 国际补充",
         "routing": 0,
-        "description": "Tier 3 默认层: Microsoft / Cloudflare / Telegram IPv6 / 外文学术与 Z-Library",
+        "description": "Tier 3 默认层: Microsoft / Cloudflare / Telegram IPv6 / 外文学术",
     },
 }
 
@@ -687,6 +687,12 @@ def run_self_tests(sets: dict[str, set[tuple[int, str]]]) -> None:
         ({"process": "Notion"}, "Pinned-Proxy", "PINNED_MAIN"),
         ({"domain": "apple.news"}, "Pinned-Proxy", "PINNED_MAIN"),
         ({"domain": "books.itunes.apple.com"}, "Pinned-Proxy", "PINNED_MAIN"),
+        ({"domain": "z-library.sk"}, "Pinned-Proxy", "PINNED_MAIN"),
+        ({"process": "Z-Library"}, "Pinned-Proxy", "PINNED_MAIN"),
+        ({"domain": "singlelogin.re"}, "Pinned-Proxy", "PINNED_MAIN"),
+        ({"domain": "z-lib.gd"}, "Pinned-Proxy", "PINNED_MAIN"),
+        ({"domain": "zlibcdn.com"}, "Pinned-Proxy", "PINNED_MAIN"),
+        ({"domain": "1lib.sk"}, "Pinned-Proxy", "PINNED_MAIN"),
         # 拦截 · 净化（含此前被 Geosite_CN/ChinaIP 洗白的模块拦截规则）
         ({"domain": "httpdns.alicdn.com"}, "Reject-All", "REJECT"),
         ({"domain": "httpdns.baidu.com"}, "Reject-All", "REJECT"),
@@ -731,8 +737,8 @@ def run_self_tests(sets: dict[str, set[tuple[int, str]]]) -> None:
         ({"domain": "zotero.org"}, "Global-Proxy", "DEFAULT_PROXY"),
         ({"domain": "immersivetranslate.com"}, "Global-Proxy", "DEFAULT_PROXY"),
         ({"domain": "scholar.google.com"}, "Global-Proxy", "DEFAULT_PROXY"),
-        ({"domain": "z-library.sk"}, "Global-Proxy", "DEFAULT_PROXY"),
-        ({"process": "Z-Library"}, "Global-Proxy", "DEFAULT_PROXY"),
+        ({"domain": "annas-archive.org"}, "Global-Proxy", "DEFAULT_PROXY"),
+        ({"process": "Telegram"}, "Global-Proxy", "DEFAULT_PROXY"),
         ({"ip": "2001:b28:f23c::1"}, "Global-Proxy", "DEFAULT_PROXY"),
     ]
 

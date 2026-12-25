@@ -1,5 +1,6 @@
 # 主力 · 固定 — 个人补充与 macOS 进程规则
-# 说明：上游已自动拉取 AppleProxy / GitHub (去关键词) / Notion，并预剔除 Apple 精确直连白名单（保留 apple.news 走代理）。
+# 说明：上游已自动拉取 AppleProxy / GitHub (去关键词) / Notion，并预剔除 Apple 精确直连白名单（保留 apple.news 走代理）；
+#       另已纳入 Z-Library 客户端进程锁与全量已知域名（含上游 Scholar.list 收编与客户端内置镜像）。
 
 # Notion macOS 桌面客户端进程锁定
 4, Notion
@@ -19,6 +20,52 @@
 
 # Apple News 必须走代理（修复旧 AppleServices 将 apple.news 误判为直连的问题）
 2, apple.news
+
+# Z-Library macOS 桌面客户端进程锁定（覆盖主进程与 Electron Helper 子进程）
+4, Z-Library
+
+# Z-Library 全量已知域名（原 global-proxy.list 迁入 + 上游 Scholar.list 收编 + 客户端内置镜像）
+2, singlelogin.re
+2, singlelogin.rs
+2, singlelogin.app
+2, singlelogin.me
+2, z-library.sk
+2, z-lib.gs
+2, z-lib.fm
+2, z-lib.org
+2, z-lib.do
+2, z-lib.fo
+2, z-lib.gd
+2, z-lib.gl
+2, z-lib.is
+2, z-lib.se
+2, zlibrary-510.pm
+2, zlibrary-801314.se
+2, zlibrary-asia.se
+2, zlibrary-ru.se
+2, 1lib.sk
+2, 1lib.cloud
+2, 1lib.domains
+2, 1lib.education
+2, 1lib.eu
+2, 1lib.limited
+2, 1lib.pl
+2, 1lib.to
+2, 1lib.tw
+2, art1lib.com
+2, de1lib.org
+2, hk1lib.org
+2, ma1lib.org
+2, sg1lib.org
+2, b-ok.africa
+2, b-ok.asia
+2, b-ok.cc
+2, b-ok.global
+2, b-ok.org
+2, book4you.org
+2, zlib.life
+2, zlibcdn.com
+2, zlibcdn2.com
 
 # MetaCubeX 交叉比对补充（2026-12-26 周巡检）：GitHub / Notion 官方核心域名
 2, gh.io

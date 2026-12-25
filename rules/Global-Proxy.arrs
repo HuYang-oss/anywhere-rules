@@ -1,10 +1,10 @@
 # NAME: 代理 · 国际补充
 # ID: Global-Proxy
 # GENERATED-FOR: Anywhere 3.1+ Routing Rule Set
-# DESCRIPTION: Tier 3 默认层: Microsoft / Cloudflare / Telegram IPv6 / 外文学术与 Z-Library
-# RULES: 398
-# EST-ZPAYLOAD-BYTES: 46912
-# TYPES: {"0": 24, "1": 11, "2": 357, "3": 4, "4": 2}
+# DESCRIPTION: Tier 3 默认层: Microsoft / Cloudflare / Telegram IPv6 / 外文学术
+# RULES: 366
+# EST-ZPAYLOAD-BYTES: 45881
+# TYPES: {"0": 24, "1": 11, "2": 326, "3": 4, "4": 1}
 
 name = 代理 · 国际补充
 routing = 0
@@ -47,15 +47,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 1, 2a0a:f280::/32
 1, 2c0f:f248::/32
 2, mit
-2, 1lib.cloud
-2, 1lib.domains
-2, 1lib.education
-2, 1lib.eu
-2, 1lib.limited
-2, 1lib.pl
-2, 1lib.sk
-2, 1lib.to
-2, 1lib.tw
 2, 2lib.org
 2, 3lib.net
 2, aadrm.com
@@ -79,7 +70,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, apa.org
 2, apress.com
 2, aps.org
-2, art1lib.com
 2, arxiv.org
 2, ascelibrary.org
 2, asha.org
@@ -93,11 +83,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, azureedge.net
 2, azureiotcentral.com
 2, azurerms.com
-2, b-ok.africa
-2, b-ok.asia
-2, b-ok.cc
-2, b-ok.global
-2, b-ok.org
 2, berkeley.edu
 2, bing.com
 2, bing.net
@@ -106,7 +91,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, biorxiv.org
 2, blackstonespoliceservice.com
 2, bmj.com
-2, book4you.org
 2, bookfi.net
 2, booksc.eu
 2, booksc.me
@@ -153,7 +137,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, contest.com
 2, crossref.org
 2, csiro.au
-2, de1lib.org
 2, deepdyve.com
 2, degruyter.com
 2, dentalhypotheses.com
@@ -181,7 +164,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, graph.org
 2, heinonline.org
 2, hindawi.com
-2, hk1lib.org
 2, hotmail.com
 2, icevirtuallibrary.com
 2, ieeecomputer.org
@@ -215,7 +197,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, live.com
 2, live.net
 2, lync.com
-2, ma1lib.org
 2, mbrx.app
 2, mdpi.com
 2, mit.edu
@@ -307,15 +288,10 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, serialssolutions.com
 2, sfbassets.com
 2, sfx.ms
-2, sg1lib.org
 2, sharepoint.com
 2, sharepointonline.com
 2, siam.org
 2, silverchair-cdn.com
-2, singlelogin.app
-2, singlelogin.me
-2, singlelogin.re
-2, singlelogin.rs
 2, sipriyearbook.org
 2, skype.com
 2, skypeassets.com
@@ -382,13 +358,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, yale.edu
 2, yammer.com
 2, yammerusercontent.com
-2, z-lib.fm
-2, z-lib.gs
-2, z-lib.org
-2, z-library.sk
-2, zlib.life
-2, zlibcdn.com
-2, zlibcdn2.com
 2, zotero.org
 2, api.mixpanel.com
 2, events-gateway.ncdev.site
@@ -408,4 +377,3 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 3, nicegram
 3, telegram
 4, Telegram
-4, Z-Library
