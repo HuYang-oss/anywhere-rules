@@ -20,6 +20,7 @@ All outputs are guaranteed to:
 from __future__ import annotations
 
 import argparse
+import base64
 import collections
 import concurrent.futures
 import datetime
@@ -35,6 +36,7 @@ from typing import Iterable, Optional
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 CUSTOM_DIR = REPO_ROOT / "custom"
+ICONS_DIR = REPO_ROOT / "icons"
 RULES_DIR = REPO_ROOT / "rules"
 RAW_BASE = "https://raw.githubusercontent.com/HuYang-oss/anywhere-rules/main/rules/"
 
@@ -414,14 +416,25 @@ def safe_collapse_cidrs(
     return result, removed
 
 
-def estimate_zpayload_bytes(key: str, rules: list[tuple[int, str]]) -> int:
-    obj = {
+def load_icon_b64(key: str, variant: str) -> str:
+    p = ICONS_DIR / f"{key}-{variant}.png"
+    if not p.exists():
+        return ""
+    return base64.b64encode(p.read_bytes()).decode("ascii")
+
+
+def estimate_zpayload_bytes(key: str, rules: list[tuple[int, str]], icon_light_b64: str = "", icon_dark_b64: str = "") -> int:
+    obj: dict[str, object] = {
         "id": "00000000-0000-4000-8000-000000000000",
         "name": SET_META[key]["name"],
         "rules": [{"type": t, "value": v} for t, v in rules],
         "subscriptionURL": RAW_BASE + f"{key}.arrs",
         "updatedAt": 0,
     }
+    if icon_light_b64:
+        obj["iconLight"] = icon_light_b64
+    if icon_dark_b64:
+        obj["iconDark"] = icon_dark_b64
     return len(json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) + 1
 
 
@@ -571,6 +584,10 @@ def run_self_tests(sets: dict[str, set[tuple[int, str]]]) -> None:
         # 直连 · 国内与学术 + 防误杀白名单
         ({"domain": "www.gov.cn"}, "Direct-All", "DIRECT"),
         ({"domain": "ehall.yibinu.edu.cn"}, "Direct-All", "DIRECT"),
+        ({"domain": "mail.yibinu.edu.cn"}, "Direct-All", "DIRECT"),
+        ({"domain": "res.wisedu.com"}, "Direct-All", "DIRECT"),
+        ({"domain": "entryhz.qiye.163.com"}, "Direct-All", "DIRECT"),
+        ({"domain": "ybxyb.ihwrm.com"}, "Direct-All", "DIRECT"),
         ({"domain": "www.pkulaw.com"}, "Direct-All", "DIRECT"),
         ({"domain": "www.pkulaw.cn"}, "Direct-All", "DIRECT"),
         ({"domain": "www.faxin.cn"}, "Direct-All", "DIRECT"),
@@ -755,7 +772,9 @@ def main() -> None:
         meta = SET_META[k]
         rules = sort_rules(optimized_sets[k])
         type_counts = dict(sorted(collections.Counter(str(t) for t, _ in rules).items()))
-        est_bytes = estimate_zpayload_bytes(k, rules)
+        icon_light_b64 = load_icon_b64(k, "light")
+        icon_dark_b64 = load_icon_b64(k, "dark")
+        est_bytes = estimate_zpayload_bytes(k, rules, icon_light_b64, icon_dark_b64)
 
         if len(rules) > MAX_RULE_COUNT:
             raise RuntimeError(f"{k} exceeds max rule count: {len(rules)} > {MAX_RULE_COUNT}")
@@ -776,8 +795,12 @@ def main() -> None:
             "",
             f"name = {meta['name']}",
             f"routing = {meta['routing']}",
-            "",
         ]
+        if icon_light_b64:
+            header.append(f"icon-light = {icon_light_b64}")
+        if icon_dark_b64:
+            header.append(f"icon-dark = {icon_dark_b64}")
+        header.append("")
         body = [f"{t}, {v}" for t, v in rules]
         out_path.write_text("\n".join(header + body) + "\n", encoding="utf-8")
 
@@ -791,6 +814,8 @@ def main() -> None:
             "final_rules": len(rules),
             "types": type_counts,
             "file_bytes": out_path.stat().st_size,
+            "icon_light_bytes": len(base64.b64decode(icon_light_b64)) if icon_light_b64 else 0,
+            "icon_dark_bytes": len(base64.b64decode(icon_dark_b64)) if icon_dark_b64 else 0,
             "est_zpayload_bytes": est_bytes,
             "cloudkit_headroom_bytes": CLOUDKIT_HARD_LIMIT - est_bytes,
         }
