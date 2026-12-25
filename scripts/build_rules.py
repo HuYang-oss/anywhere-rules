@@ -21,16 +21,22 @@ from __future__ import annotations
 
 import argparse
 import base64
+import bisect
 import collections
 import concurrent.futures
 import datetime
+import gzip
 import ipaddress
 import json
+import os
 import pathlib
+import random
 import re
 import sys
+import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from typing import Iterable, Optional
 
@@ -165,21 +171,82 @@ THREE_OCTET_KW_RE = re.compile(r"^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.$")
 FULL_DOMAIN_KW_RE = re.compile(r"^[a-z0-9-]+(?:\.[a-z0-9-]+){2,}$")
 
 
-def fetch_text(url: str, retries: int = 3) -> str:
+# --- Fetch layer -----------------------------------------------------------
+# 2026-12-26 incident: 8 parallel connections to raw.githubusercontent.com
+# tripped the CDN's per-client connection cap (HTTP 503 "Backend.max_conn
+# reached"). Defences, in order of importance:
+#   1. Per-host concurrency cap (the actual root-cause fix).
+#   2. More retries with exponential backoff + full jitter, so simultaneous
+#      failures do not retry in lockstep and re-trip the cap.
+#   3. Retry only transient failures (408/425/429/5xx + network errors);
+#      other 4xx mean the URL is gone/renamed and retrying only wastes time.
+#   4. Honour Retry-After when the server sends one (capped).
+#   5. gzip transfer encoding: rule files compress ~10x, shortening the time
+#      each connection is held open.
+FETCH_MAX_ATTEMPTS = 6
+FETCH_TIMEOUT_S = 20
+FETCH_BACKOFF_BASE_S = 1.0
+FETCH_BACKOFF_CAP_S = 30.0
+RETRYABLE_HTTP = {408, 425, 429, 500, 502, 503, 504}
+_HOST_LIMITS = {"raw.githubusercontent.com": 3}
+_HOST_LIMIT_DEFAULT = 2
+_host_semaphores: dict[str, threading.BoundedSemaphore] = {}
+_host_semaphores_lock = threading.Lock()
+
+
+def _host_semaphore(url: str) -> threading.BoundedSemaphore:
+    host = urllib.parse.urlsplit(url).hostname or ""
+    with _host_semaphores_lock:
+        sem = _host_semaphores.get(host)
+        if sem is None:
+            sem = threading.BoundedSemaphore(_HOST_LIMITS.get(host, _HOST_LIMIT_DEFAULT))
+            _host_semaphores[host] = sem
+        return sem
+
+
+def _retry_after_s(exc: urllib.error.HTTPError) -> Optional[float]:
+    raw = exc.headers.get("Retry-After") if exc.headers else None
+    if not raw:
+        return None
+    try:
+        return min(max(float(raw), 0.0), FETCH_BACKOFF_CAP_S)
+    except ValueError:
+        return None  # HTTP-date form: fall back to computed backoff
+
+
+def fetch_text(url: str, max_attempts: int = FETCH_MAX_ATTEMPTS) -> str:
     last_err: Optional[Exception] = None
-    for attempt in range(1, retries + 1):
+    sem = _host_semaphore(url)
+    for attempt in range(1, max_attempts + 1):
+        wait: Optional[float] = None
         try:
             req = urllib.request.Request(
                 url,
-                headers={"User-Agent": "AnywhereRulesCompiler/1.0 (+https://github.com/HuYang-oss/anywhere-rules)"},
+                headers={
+                    "User-Agent": "AnywhereRulesCompiler/1.0 (+https://github.com/HuYang-oss/anywhere-rules)",
+                    "Accept-Encoding": "gzip",
+                },
             )
-            with urllib.request.urlopen(req, timeout=25) as resp:
-                return resp.read().decode("utf-8", errors="replace")
-        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, OSError) as exc:
+            with sem, urllib.request.urlopen(req, timeout=FETCH_TIMEOUT_S) as resp:
+                body = resp.read()
+                if (resp.headers.get("Content-Encoding") or "").lower() == "gzip":
+                    body = gzip.decompress(body)
+                return body.decode("utf-8", errors="replace")
+        except urllib.error.HTTPError as exc:
             last_err = exc
-            if attempt < retries:
-                time.sleep(1.8 * attempt)
-    raise RuntimeError(f"Failed to fetch {url}: {last_err}")
+            if exc.code not in RETRYABLE_HTTP:
+                raise RuntimeError(f"Failed to fetch {url}: HTTP {exc.code} {exc.reason} (not retryable)") from exc
+            wait = _retry_after_s(exc)
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_err = exc
+        if attempt < max_attempts:
+            if wait is None:
+                ceiling = min(FETCH_BACKOFF_CAP_S, FETCH_BACKOFF_BASE_S * 2 ** (attempt - 1))
+                wait = random.uniform(0, ceiling)  # full jitter
+            print(f"  [retry] attempt {attempt}/{max_attempts} failed for {url.rsplit('/', 1)[-1]}"
+                  f" ({last_err}); waiting {wait:.1f}s", file=sys.stderr)
+            time.sleep(wait)
+    raise RuntimeError(f"Failed to fetch {url} after {max_attempts} attempts: {last_err}")
 
 
 def normalize_domain(raw: str) -> Optional[str]:
@@ -355,9 +422,11 @@ def parse_amod_reject_rules(text: str) -> set[tuple[int, str]]:
 
 
 def load_custom(filename: str, source_tag: str) -> set[tuple[int, str]]:
+    # Fail loudly: silently treating a renamed/missing custom list as empty
+    # would drop Jing's hand-curated rules without any signal.
     path = CUSTOM_DIR / filename
     if not path.exists():
-        return set()
+        raise RuntimeError(f"Custom list missing: {path}")
     return parse_arrs(path.read_text(encoding="utf-8"), source_tag)
 
 
@@ -400,13 +469,24 @@ def safe_collapse_cidrs(
         if not nets:
             continue
         collapsed = list(ipaddress.collapse_addresses(nets))
+        # Interval index over opposing nets so each collapsed supernet is
+        # checked in O(log n) instead of scanning every opposing subnet
+        # (was O(collapsed x opposing), the build's main quadratic term).
+        opp_sorted = sorted(opp_list, key=lambda n: int(n.network_address))
+        opp_starts = [int(n.network_address) for n in opp_sorted]
+        nets_by_start = sorted(set(nets), key=lambda n: int(n.network_address))
+        net_starts = [int(n.network_address) for n in nets_by_start]
+
+        def _inside(sorted_nets: list, starts: list[int], cnet) -> list:
+            lo = bisect.bisect_left(starts, int(cnet.network_address))
+            hi = bisect.bisect_right(starts, int(cnet.broadcast_address))
+            return [n for n in sorted_nets[lo:hi] if n.subnet_of(cnet)]
+
         # Verify safety: for any collapsed supernet that overlaps an opposing subnet, fall back to original nets inside it.
         safe_out: list = []
         for cnet in collapsed:
-            if any(opp.subnet_of(cnet) for opp in opp_list):
-                originals = [n for n in nets if n.subnet_of(cnet)]
-                # Remove exact duplicate / strict sub-only if no opposing sits between
-                safe_out.extend(sorted(set(originals)))
+            if _inside(opp_sorted, opp_starts, cnet):
+                safe_out.extend(_inside(nets_by_start, net_starts, cnet))
             else:
                 safe_out.append(cnet)
         dedup_out = set(safe_out)
@@ -419,7 +499,7 @@ def safe_collapse_cidrs(
 def load_icon_b64(key: str, variant: str) -> str:
     p = ICONS_DIR / f"{key}-{variant}.png"
     if not p.exists():
-        return ""
+        raise RuntimeError(f"Icon missing: {p}")
     return base64.b64encode(p.read_bytes()).decode("ascii")
 
 
@@ -456,76 +536,95 @@ def sort_rules(rules: Iterable[tuple[int, str]]) -> list[tuple[int, str]]:
     return sorted(set(rules), key=key_fn)
 
 
+TIER2_ORDER = ["AI-Suite", "Drive-Suite", "Pinned-Proxy", "Reject-All", "Direct-All"]
+TIER3_ORDER = ["Global-Proxy"]
+POLICY_OF = {
+    "AI-Suite": "PINNED_AI",
+    "Drive-Suite": "PINNED_DRIVE",
+    "Pinned-Proxy": "PINNED_MAIN",
+    "Reject-All": "REJECT",
+    "Direct-All": "DIRECT",
+    "Global-Proxy": "DEFAULT_PROXY",
+}
+
+
+def build_match_index(sets: dict[str, set[tuple[int, str]]]) -> dict:
+    """Precompute per-set lookup structures once for the whole self-test.
+
+    The previous simulator rebuilt each set's suffix set and linearly scanned
+    every keyword/CIDR for every test case (~70 cases x 22k rules).
+    """
+    index = {}
+    for sname, rules in sets.items():
+        index[sname] = {
+            "suffixes": {v for t, v in rules if t == 2},
+            "keywords": [v for t, v in rules if t == 3],
+            "processes": {v.lower() for t, v in rules if t == 4},
+            0: [ipaddress.IPv4Network(v, strict=False) for t, v in rules if t == 0],
+            1: [ipaddress.IPv6Network(v, strict=False) for t, v in rules if t == 1],
+        }
+    return index
+
+
 def simulate_match(
     sets: dict[str, set[tuple[int, str]]],
     domain: Optional[str] = None,
     ip: Optional[str] = None,
     process: Optional[str] = None,
+    index: Optional[dict] = None,
 ) -> tuple[Optional[str], str]:
     """Equivalent Python simulator for Anywhere 3.1 TieredRouteMatcher + action(forProcess:)."""
-    tier2_order = ["AI-Suite", "Drive-Suite", "Pinned-Proxy", "Reject-All", "Direct-All"]
-    tier3_order = ["Global-Proxy"]
-    policy_of = {
-        "AI-Suite": "PINNED_AI",
-        "Drive-Suite": "PINNED_DRIVE",
-        "Pinned-Proxy": "PINNED_MAIN",
-        "Reject-All": "REJECT",
-        "Direct-All": "DIRECT",
-        "Global-Proxy": "DEFAULT_PROXY",
-    }
+    if index is None:
+        index = build_match_index(sets)
 
     # Process match overrides and pins in Tier 2 -> Tier 3
     if process:
         pl = process.lower()
-        for tier_list in (tier2_order, tier3_order):
+        for tier_list in (TIER2_ORDER, TIER3_ORDER):
             for sname in tier_list:
-                for t, v in sets[sname]:
-                    if t == 4 and v.lower() == pl:
-                        return sname, policy_of[sname]
+                if pl in index[sname]["processes"]:
+                    return sname, POLICY_OF[sname]
 
     if domain:
         dl = domain.lower().strip(".")
         parts = dl.split(".")
-        for tier_list in (tier2_order, tier3_order):
+        for tier_list in (TIER2_ORDER, TIER3_ORDER):
             # 1) Deepest suffix match across tier
             best_len = -1
             best_set = None
             for sname in tier_list:
-                suffixes = {v for t, v in sets[sname] if t == 2}
+                suffixes = index[sname]["suffixes"]
                 for i in range(len(parts)):
                     cand = ".".join(parts[i:])
                     if cand in suffixes and len(cand) > best_len:
                         best_len = len(cand)
                         best_set = sname
             if best_set:
-                return best_set, policy_of[best_set]
+                return best_set, POLICY_OF[best_set]
             # 2) Longest keyword match across tier
             best_kw_len = -1
             best_kw_set = None
             for sname in tier_list:
-                for t, v in sets[sname]:
-                    if t == 3 and v in dl and len(v) > best_kw_len:
+                for v in index[sname]["keywords"]:
+                    if v in dl and len(v) > best_kw_len:
                         best_kw_len = len(v)
                         best_kw_set = sname
             if best_kw_set:
-                return best_kw_set, policy_of[best_kw_set]
+                return best_kw_set, POLICY_OF[best_kw_set]
 
     if ip:
         addr = ipaddress.ip_address(ip)
         rtype = 0 if addr.version == 4 else 1
-        cls = ipaddress.IPv4Network if addr.version == 4 else ipaddress.IPv6Network
-        for tier_list in (tier2_order, tier3_order):
+        for tier_list in (TIER2_ORDER, TIER3_ORDER):
             best_prefix = -1
             best_set = None
             for sname in tier_list:
-                for t, v in sets[sname]:
-                    if t == rtype:
-                        net = cls(v, strict=False)
-                        if addr in net and net.prefixlen > best_prefix:
-                            best_prefix = net.prefixlen
-                            best_set = sname
+                for net in index[sname][rtype]:
+                    if addr in net and net.prefixlen > best_prefix:
+                        best_prefix = net.prefixlen
+                        best_set = sname
             if best_set:
-                return best_set, policy_of[best_set]
+                return best_set, POLICY_OF[best_set]
 
     return None, "FALLBACK"
 
@@ -619,9 +718,10 @@ def run_self_tests(sets: dict[str, set[tuple[int, str]]]) -> None:
         ({"ip": "2001:b28:f23c::1"}, "Global-Proxy", "DEFAULT_PROXY"),
     ]
 
+    index = build_match_index(sets)
     failures = []
     for query, exp_set, exp_pol in cases:
-        got_set, got_pol = simulate_match(sets, **query)
+        got_set, got_pol = simulate_match(sets, index=index, **query)
         if got_set != exp_set or got_pol != exp_pol:
             failures.append(f"  FAIL {query}: expected ({exp_set}, {exp_pol}), got ({got_set}, {got_pol})")
     if failures:
@@ -631,6 +731,12 @@ def run_self_tests(sets: dict[str, set[tuple[int, str]]]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true", help="Run conflict & routing equivalence tests")
+    parser.add_argument(
+        "--allow-large-shrink",
+        action="store_true",
+        help="Permit a rule set to shrink >25%% vs the committed stats.json "
+             "(only for intentional upstream removals; default fails safe and keeps old rules live)",
+    )
     args = parser.parse_args()
 
     print("==> Fetching upstream sources (parallel)...")
@@ -659,10 +765,33 @@ def main() -> None:
             raise ValueError(f"Unknown source kind: {kind}")
         return key, kind, url, parsed
 
+    # Fetch everything, aggregating failures instead of dying on the first
+    # one: a single run should report every broken upstream at once. Any
+    # failure still fails the whole build — publishing a partial rule set
+    # would silently change routing semantics, while failing keeps the
+    # previously committed rules live.
+    failures: list[str] = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-        for key, kind, url, parsed in pool.map(_fetch_one, tasks):
+        future_map = {pool.submit(_fetch_one, item): item for item in tasks}
+        for fut in concurrent.futures.as_completed(future_map):
+            key, kind, url = future_map[fut]
+            try:
+                _, _, _, parsed = fut.result()
+            except Exception as exc:  # noqa: BLE001 - aggregated and re-raised below
+                failures.append(f"[{key}] {url}: {exc}")
+                continue
+            if not parsed:
+                # HTTP 200 with an empty/garbage body (CDN error page, upstream
+                # truncation) must not silently shrink a rule set.
+                failures.append(f"[{key}] {url}: parsed 0 rules (empty or unrecognised upstream body)")
+                continue
             print(f"  [{key:12s}] {kind:5s} {len(parsed):6d} rules <- {url.split('/')[-1]}")
             raw_sets[key].update(parsed)
+    if failures:
+        raise RuntimeError(
+            f"{len(failures)}/{len(tasks)} upstream sources failed; refusing to publish partial rules:\n  "
+            + "\n  ".join(sorted(failures))
+        )
 
     # Load custom lists
     custom_ai = load_custom("ai-suite.list", "AI-Suite")
@@ -763,11 +892,23 @@ def main() -> None:
         run_self_tests(optimized_sets)
         print("  Self-tests PASSED (0 Tier-2 overlaps, all routing assertions matched).")
 
-    # Pass 6: Write .arrs outputs and enforce CloudKit payload size hard gate
+    # Pass 6: Validate everything, then write outputs atomically.
+    # (Previously each set was written as it was validated, so a late
+    # failure left a half-updated rules/ directory behind.)
     RULES_DIR.mkdir(parents=True, exist_ok=True)
     generated_at = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M:%S +0800")
     stats = {"generated_at": generated_at, "cloudkit_hard_limit": CLOUDKIT_HARD_LIMIT, "cloudkit_safe_limit": CLOUDKIT_SAFE_LIMIT, "sets": {}}
 
+    prev_final: dict[str, int] = {}
+    prev_stats_path = RULES_DIR / "stats.json"
+    if prev_stats_path.exists():
+        try:
+            prev = json.loads(prev_stats_path.read_text(encoding="utf-8"))
+            prev_final = {k: int(v["final_rules"]) for k, v in prev.get("sets", {}).items()}
+        except (ValueError, KeyError, TypeError):
+            prev_final = {}
+
+    pending_writes: list[tuple[pathlib.Path, str]] = []
     for k in priority_order:
         meta = SET_META[k]
         rules = sort_rules(optimized_sets[k])
@@ -776,11 +917,21 @@ def main() -> None:
         icon_dark_b64 = load_icon_b64(k, "dark")
         est_bytes = estimate_zpayload_bytes(k, rules, icon_light_b64, icon_dark_b64)
 
+        if not rules:
+            raise RuntimeError(f"{k} produced 0 rules; refusing to publish an empty set")
         if len(rules) > MAX_RULE_COUNT:
             raise RuntimeError(f"{k} exceeds max rule count: {len(rules)} > {MAX_RULE_COUNT}")
         if est_bytes >= CLOUDKIT_SAFE_LIMIT:
             raise RuntimeError(
                 f"{k} exceeds CloudKit safe payload limit: {est_bytes} >= {CLOUDKIT_SAFE_LIMIT} (hard limit {CLOUDKIT_HARD_LIMIT})"
+            )
+        # Shrink guard: a >25% drop vs the committed build almost always
+        # means a broken/truncated upstream, not a legitimate removal.
+        prev_n = prev_final.get(k)
+        if prev_n and len(rules) < prev_n * 0.75 and not args.allow_large_shrink:
+            raise RuntimeError(
+                f"{k} shrank {prev_n} -> {len(rules)} rules (>25%); likely a broken upstream. "
+                "Re-run with --allow-large-shrink if this removal is intentional."
             )
 
         out_path = RULES_DIR / f"{k}.arrs"
@@ -802,7 +953,8 @@ def main() -> None:
             header.append(f"icon-dark = {icon_dark_b64}")
         header.append("")
         body = [f"{t}, {v}" for t, v in rules]
-        out_path.write_text("\n".join(header + body) + "\n", encoding="utf-8")
+        content = "\n".join(header + body) + "\n"
+        pending_writes.append((out_path, content))
 
         stats["sets"][k] = {
             "name": meta["name"],
@@ -813,7 +965,7 @@ def main() -> None:
             "cidr_collapsed": collapsed_cidr_counts[k],
             "final_rules": len(rules),
             "types": type_counts,
-            "file_bytes": out_path.stat().st_size,
+            "file_bytes": len(content.encode("utf-8")),
             "icon_light_bytes": len(base64.b64decode(icon_light_b64)) if icon_light_b64 else 0,
             "icon_dark_bytes": len(base64.b64decode(icon_dark_b64)) if icon_dark_b64 else 0,
             "est_zpayload_bytes": est_bytes,
@@ -824,9 +976,21 @@ def main() -> None:
             f"est_zpayload={est_bytes:7d}B ({est_bytes/CLOUDKIT_HARD_LIMIT*100:4.1f}% of 900KB)"
         )
 
-    (RULES_DIR / "stats.json").write_text(json.dumps(stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    pending_writes.append(
+        (RULES_DIR / "stats.json", json.dumps(stats, ensure_ascii=False, indent=2) + "\n")
+    )
+    # All validation passed: swap every output in via temp file + rename so
+    # a crash mid-write can never leave a truncated .arrs being served.
+    for out_path, content in pending_writes:
+        tmp_path = out_path.with_suffix(out_path.suffix + ".tmp")
+        tmp_path.write_text(content, encoding="utf-8")
+        os.replace(tmp_path, out_path)
     print("==> Build completed successfully.")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (RuntimeError, AssertionError) as exc:
+        print(f"BUILD FAILED: {exc}", file=sys.stderr)
+        sys.exit(1)
