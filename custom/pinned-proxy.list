@@ -19,3 +19,12 @@
 
 # Apple News 必须走代理（修复旧 AppleServices 将 apple.news 误判为直连的问题）
 2, apple.news
+
+# MetaCubeX 交叉比对补充（2026-12-26 周巡检）：GitHub / Notion 官方核心域名
+2, gh.io
+2, ghe.com
+2, github.ai
+2, github.career
+2, githubsupport.com
+2, octocaptcha.com
+2, notion-status.com
