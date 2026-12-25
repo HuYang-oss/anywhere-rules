@@ -8,10 +8,16 @@ on:
       - 'custom/**'
       - 'scripts/**'
       - 'icons/**'
+      - '.github/workflows/**'
   schedule:
     # Daily at 05:05 Asia/Shanghai (21:05 UTC), after upstream chikacya/anywhere-rules (04:18 CST)
     - cron: '5 21 * * *'
   workflow_dispatch:
+    inputs:
+      allow_large_shrink:
+        description: 'Allow a rule set to shrink >25% (intentional upstream removal only)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -23,26 +29,64 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # A healthy run takes ~1 minute; cap a hung fetch well below the 6h default.
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
       - name: Compile, optimize, and self-test rule sets
-        run: python3 scripts/build_rules.py --self-test
+        env:
+          ALLOW_LARGE_SHRINK: ${{ inputs.allow_large_shrink }}
+        run: |
+          args="--self-test"
+          if [ "$ALLOW_LARGE_SHRINK" = "true" ]; then
+            args="$args --allow-large-shrink"
+          fi
+          # The fetch layer already retries per-source with backoff; this
+          # whole-build retry is the last resort for a bad network window.
+          # A failed build publishes nothing, so retrying is always safe.
+          for attempt in 1 2 3; do
+            if python3 scripts/build_rules.py $args; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "::warning::Build attempt $attempt failed; retrying in 60s"
+              sleep 60
+            fi
+          done
+          echo "::error::Build failed after 3 attempts; previously committed rules remain live"
+          exit 1
 
       - name: Commit updated rules if changed
         run: |
+          # stats.json carries a generated_at timestamp that changes every
+          # run; only commit when the rule files themselves changed, and
+          # discard the timestamp-only churn otherwise.
           if [ -z "$(git status --porcelain rules/*.arrs)" ]; then
             echo "No rule changes detected; skipping commit."
+            git checkout -- rules/stats.json 2>/dev/null || true
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add rules/
-          git commit -m "chore(rules): daily sync $(date -u +'%Y-%m-%d')"
-          git push
+          git commit -m "chore(rules): daily sync $(TZ=Asia/Shanghai date +'%Y-%m-%d')"
+          # A manual push may have landed while we built; rebase and retry
+          # instead of failing the whole sync on a non-fast-forward.
+          for attempt in 1 2 3; do
+            if git push; then
+              exit 0
+            fi
+            echo "::warning::Push attempt $attempt rejected; rebasing on origin/main"
+            git fetch origin main
+            git rebase origin/main
+            sleep 5
+          done
+          echo "::error::Could not push updated rules after 3 attempts"
+          exit 1
