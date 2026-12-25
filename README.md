@@ -17,4 +17,4 @@
 
 ## 如何增删个人规则
 
-直接编辑 `custom/*.list` 并提交到 `main`，再手动运行 Actions（或等待次日 `05:05` 自动构建），然后在 Anywhere 内点击「更新」即可。
+直接编辑 `custom/*.list` 并提交到 `main` 后，GitHub Actions 会自动在十余秒内重新编译并提交 `rules/*.arrs`（修改 `scripts/**` 或 `icons/**` 也会自动触发），随后在 Anywhere 内点击「更新」即可。若需立刻同步上游规则，也可手动触发 Actions（平时每天北京时间 `05:05` 自动同步）。

@@ -1,6 +1,13 @@
 name: Update Anywhere Rules
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'custom/**'
+      - 'scripts/**'
+      - 'icons/**'
   schedule:
     # Daily at 05:05 Asia/Shanghai (21:05 UTC), after upstream chikacya/anywhere-rules (04:18 CST)
     - cron: '5 21 * * *'
@@ -8,6 +15,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: update-anywhere-rules
+  cancel-in-progress: false
 
 jobs:
   build:
