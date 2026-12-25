@@ -17,4 +17,10 @@
 
 ## 如何增删个人规则
 
-直接编辑 `custom/*.list` 并提交到 `main` 后，GitHub Actions 会自动在十余秒内重新编译并提交 `rules/*.arrs`（修改 `scripts/**` 或 `icons/**` 也会自动触发），随后在 Anywhere 内点击「更新」即可。若需立刻同步上游规则，也可手动触发 Actions（平时每天北京时间 `05:05` 自动同步）。
+直接编辑 `custom/*.list` 并提交到 `main` 后，GitHub Actions 会自动重新编译并提交 `rules/*.arrs`（修改 `scripts/**`、`icons/**` 或 `.github/workflows/**` 也会自动触发），随后在 Anywhere 内点击「更新」即可。若需立刻同步上游规则，也可手动触发 Actions（平时每天北京时间 `05:05` 自动同步）。
+
+## 自动构建与安全护栏
+
+- 每日北京时间 `05:05` 自动拉取并校验 43 个上游源（按域名限流、指数退避重试，单源上限 16 MiB 并拦截空包 / 软 200 HTML 错误页 / UTF-8 BOM）。
+- 任一上游抓取失败或解析为空、单项模拟 `ZPAYLOAD >= 750 KB`（`CloudSync` 硬上限 `900 KB`），或任一规则集较已提交 `rules/stats.json` 缩水超过 `25%` 时，构建默认失败并保留线上已提交的 `rules/*.arrs` 不变；无规则内容变化时不会提交仅时间戳变动的 `stats.json`。
+- 若确认某次 `>25%` 缩水属于上游正常大精简，可在 GitHub Actions 页面手动运行 **Update Anywhere Rules** 并勾选 `allow_large_shrink`（本地执行则传 `--allow-large-shrink`）放行。

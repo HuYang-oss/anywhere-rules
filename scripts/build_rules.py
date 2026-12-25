@@ -26,6 +26,8 @@ import collections
 import concurrent.futures
 import datetime
 import gzip
+import http.client
+import io
 import ipaddress
 import json
 import os
@@ -38,6 +40,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import zlib
 from typing import Iterable, Optional
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -185,6 +188,7 @@ FULL_DOMAIN_KW_RE = re.compile(r"^[a-z0-9-]+(?:\.[a-z0-9-]+){2,}$")
 #      each connection is held open.
 FETCH_MAX_ATTEMPTS = 6
 FETCH_TIMEOUT_S = 20
+FETCH_MAX_BYTES = 16 * 1024 * 1024  # 16 MiB cap (largest upstream is ~300 KiB uncompressed)
 FETCH_BACKOFF_BASE_S = 1.0
 FETCH_BACKOFF_CAP_S = 30.0
 RETRYABLE_HTTP = {408, 425, 429, 500, 502, 503, 504}
@@ -228,16 +232,30 @@ def fetch_text(url: str, max_attempts: int = FETCH_MAX_ATTEMPTS) -> str:
                 },
             )
             with sem, urllib.request.urlopen(req, timeout=FETCH_TIMEOUT_S) as resp:
-                body = resp.read()
+                raw = resp.read(FETCH_MAX_BYTES + 1)
+                if len(raw) > FETCH_MAX_BYTES:
+                    raise ValueError(f"response exceeds {FETCH_MAX_BYTES} bytes limit")
                 if (resp.headers.get("Content-Encoding") or "").lower() == "gzip":
-                    body = gzip.decompress(body)
-                return body.decode("utf-8", errors="replace")
+                    with gzip.GzipFile(fileobj=io.BytesIO(raw)) as gz:
+                        body = gz.read(FETCH_MAX_BYTES + 1)
+                    if len(body) > FETCH_MAX_BYTES:
+                        raise ValueError(f"decompressed response exceeds {FETCH_MAX_BYTES} bytes limit")
+                else:
+                    body = raw
+                content_type = (resp.headers.get("Content-Type") or "").lower()
+                text = body.decode("utf-8-sig", errors="replace")
+                head = text.lstrip()[:64].lower()
+                if "text/html" in content_type or head.startswith(("<!doctype html", "<html")):
+                    raise OSError(f"Soft-error HTML page returned with HTTP 200 from {url}")
+                return text
+        except ValueError as exc:
+            raise RuntimeError(f"Failed to fetch {url}: {exc} (not retryable)") from exc
         except urllib.error.HTTPError as exc:
             last_err = exc
             if exc.code not in RETRYABLE_HTTP:
                 raise RuntimeError(f"Failed to fetch {url}: HTTP {exc.code} {exc.reason} (not retryable)") from exc
             wait = _retry_after_s(exc)
-        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        except (urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError, EOFError, zlib.error) as exc:
             last_err = exc
         if attempt < max_attempts:
             if wait is None:
@@ -423,11 +441,11 @@ def parse_amod_reject_rules(text: str) -> set[tuple[int, str]]:
 
 def load_custom(filename: str, source_tag: str) -> set[tuple[int, str]]:
     # Fail loudly: silently treating a renamed/missing custom list as empty
-    # would drop Jing's hand-curated rules without any signal.
+    # would drop hand-curated rules without any signal.
     path = CUSTOM_DIR / filename
     if not path.exists():
         raise RuntimeError(f"Custom list missing: {path}")
-    return parse_arrs(path.read_text(encoding="utf-8"), source_tag)
+    return parse_arrs(path.read_text(encoding="utf-8-sig"), source_tag)
 
 
 def is_suffix_covered(domain: str, suffix_set: set[str]) -> bool:
@@ -718,6 +736,18 @@ def run_self_tests(sets: dict[str, set[tuple[int, str]]]) -> None:
         ({"ip": "2001:b28:f23c::1"}, "Global-Proxy", "DEFAULT_PROXY"),
     ]
 
+    # 3. Pure-memory guard invariants (UTF-8 BOM stripping & allowlist subdomain protection)
+    bom_arrs = parse_arrs(b"\xef\xbb\xbf2, example.com\n".decode("utf-8-sig"), "Direct-All")
+    if bom_arrs != {(2, "example.com")}:
+        raise AssertionError(f"UTF-8 BOM stripping failed for arrs parser: {bom_arrs}")
+    bom_v2ray = parse_v2ray(b"\xef\xbb\xbfdomain:example.org\n".decode("utf-8-sig"), "Direct-All")
+    if bom_v2ray != {(2, "example.org")}:
+        raise AssertionError(f"UTF-8 BOM stripping failed for v2ray parser: {bom_v2ray}")
+    allow_sfx = {v for t, v in load_custom("reject-allowlist.list", "Direct-All") if t == 2}
+    leaked_subs = [v for t, v in sets["Reject-All"] if t == 2 and is_suffix_covered(v, allow_sfx)]
+    if leaked_subs:
+        raise AssertionError(f"Reject-All contains allowlisted domains/subdomains: {leaked_subs[:10]}")
+
     index = build_match_index(sets)
     failures = []
     for query, exp_set, exp_pol in cases:
@@ -831,12 +861,13 @@ def main() -> None:
     }
 
     # Remove allowlist from Reject-All (protects WeChat login, Tencent Video, BootCDN, MinerU)
+    # Use suffix coverage so deeper subdomains (e.g. cdn.bootcdn.net) cannot
+    # beat Direct-All's parent allowlist suffix in Tier 2 longest-match.
     allow_suffixes = {v for t, v in reject_allowlist if t == 2}
     raw_sets["Reject-All"] -= reject_allowlist
-    # Also remove exact match if allowlist has a domain written as keyword
     raw_sets["Reject-All"] = {
         r for r in raw_sets["Reject-All"]
-        if not (r[0] == 2 and r[1] in allow_suffixes)
+        if not (r[0] == 2 and is_suffix_covered(r[1], allow_suffixes))
     }
 
     # Pass 1: Apple exact-direct whitelist priority over Pinned-Proxy (except apple.news)
@@ -979,12 +1010,21 @@ def main() -> None:
     pending_writes.append(
         (RULES_DIR / "stats.json", json.dumps(stats, ensure_ascii=False, indent=2) + "\n")
     )
-    # All validation passed: swap every output in via temp file + rename so
-    # a crash mid-write can never leave a truncated .arrs being served.
-    for out_path, content in pending_writes:
-        tmp_path = out_path.with_suffix(out_path.suffix + ".tmp")
-        tmp_path.write_text(content, encoding="utf-8")
-        os.replace(tmp_path, out_path)
+    # All validation passed: write every output to its temp file first, then
+    # swap them in together so an I/O failure mid-write cannot leave a mixed
+    # set of old and new .arrs files or orphan .tmp leftovers.
+    staged: list[tuple[pathlib.Path, pathlib.Path]] = []
+    try:
+        for out_path, content in pending_writes:
+            tmp_path = out_path.with_suffix(out_path.suffix + ".tmp")
+            tmp_path.write_text(content, encoding="utf-8")
+            staged.append((tmp_path, out_path))
+        for tmp_path, out_path in staged:
+            os.replace(tmp_path, out_path)
+    finally:
+        for tmp_path, _ in staged:
+            if tmp_path.exists():
+                tmp_path.unlink(missing_ok=True)
     print("==> Build completed successfully.")
 
 
