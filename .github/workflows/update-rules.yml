@@ -1,0 +1,37 @@
+name: Update Anywhere Rules
+
+on:
+  schedule:
+    # Daily at 05:05 Asia/Shanghai (21:05 UTC), after upstream chikacya/anywhere-rules (04:18 CST)
+    - cron: '5 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Compile, optimize, and self-test rule sets
+        run: python3 scripts/build_rules.py --self-test
+
+      - name: Commit updated rules if changed
+        run: |
+          if [ -z "$(git status --porcelain rules/*.arrs)" ]; then
+            echo "No rule changes detected; skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rules/
+          git commit -m "chore(rules): daily sync $(date -u +'%Y-%m-%d')"
+          git push

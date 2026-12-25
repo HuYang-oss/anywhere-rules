@@ -1,0 +1,807 @@
+#!/usr/bin/env python3
+"""Pre-compiled, conflict-free, CloudKit-safe Anywhere (.arrs) rule builder.
+
+Zero external dependencies (Python 3.9+ standard library only).
+Produces 6 compact, high-cohesion rule sets tuned for Anywhere 3.1+:
+  1. AI-Suite.arrs      (Tier 2, pinned to AI node, includes Meta & AI processes)
+  2. Drive-Suite.arrs   (Tier 2, pinned to dedicated Google Drive node)
+  3. Pinned-Proxy.arrs  (Tier 2, pinned to primary fixed node: AppleProxy/GitHub/Notion)
+  4. Reject-All.arrs    (Tier 2, routing=2 REJECT, includes active module Reject sets)
+  5. Direct-All.arrs    (Tier 2, routing=1 DIRECT, Apple/Gov/Edu/Law/CN/Apps)
+  6. Global-Proxy.arrs  (Tier 3, routing=0 Default, MS/CF/TG-IPv6/Scholar/Z-Lib)
+
+All outputs are guaranteed to:
+- Have zero exact-key conflicts across Tier 2 sets.
+- Convert WeChat 3-octet IP keywords into standard IPv4 /24 CIDRs.
+- Promote full-domain Reject keywords into fast suffix rules.
+- Apply mathematically sound Trie parent-subsumption & Patricia CIDR collapse.
+- Stay well below Anywhere CloudSync's 900,000-byte ZPAYLOAD limit (< 750,000 bytes).
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import concurrent.futures
+import datetime
+import ipaddress
+import json
+import pathlib
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+from typing import Iterable, Optional
+
+REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
+CUSTOM_DIR = REPO_ROOT / "custom"
+RULES_DIR = REPO_ROOT / "rules"
+RAW_BASE = "https://raw.githubusercontent.com/HuYang-oss/anywhere-rules/main/rules/"
+
+CLOUDKIT_HARD_LIMIT = 900_000
+CLOUDKIT_SAFE_LIMIT = 750_000
+MAX_RULE_COUNT = 150_000
+
+CHIKACYA = "https://raw.githubusercontent.com/chikacya/anywhere-rules/main/"
+BK7 = "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/"
+SKK = "https://ruleset.skk.moe/List/non_ip/"
+
+UPSTREAM_SOURCES = {
+    "AI-Suite": [
+        ("arrs", CHIKACYA + "rules/common/ChatGPT.arrs"),
+        ("arrs", CHIKACYA + "rules/common/Claude.arrs"),
+        ("arrs", CHIKACYA + "rules/common/Gemini.arrs"),
+        ("arrs", CHIKACYA + "rules/common/Grok.arrs"),
+        ("arrs", CHIKACYA + "rules/common/Muse.arrs"),
+        ("arrs", CHIKACYA + "rules/common/Perplexity.arrs"),
+        ("arrs", CHIKACYA + "rules/common/Cursor.arrs"),
+        ("arrs", CHIKACYA + "rules/common/AI.arrs"),
+        ("arrs", "https://raw.githubusercontent.com/lovebaba1069/anywhere-direct-rules/main/rules/Meta-Apps.arrs"),
+        ("arrs", CHIKACYA + "rules/common/Instagram.arrs"),
+        ("arrs", CHIKACYA + "rules/common/Facebook.arrs"),
+    ],
+    "Drive-Suite": [],
+    "Pinned-Proxy": [
+        ("arrs", CHIKACYA + "rules/common/AppleProxy.arrs"),
+        ("surge", BK7 + "GitHub/GitHub.list"),
+        ("surge", BK7 + "Notion/Notion.list"),
+    ],
+    "Reject-All": [
+        ("arrs", CHIKACYA + "rules/common/Reject.arrs"),
+        ("arrs", CHIKACYA + "rules/common/Ads_AWAvenue.arrs"),
+        ("arrs", CHIKACYA + "rules/common/PCDN.arrs"),
+        ("surge", SKK + "reject-no-drop.conf"),
+        ("surge", SKK + "sogouinput.conf"),
+    ],
+    "Direct-All": [
+        ("arrs", CHIKACYA + "rules/common/Lan.arrs"),
+        ("arrs", CHIKACYA + "rules/common/Direct.arrs"),
+        ("arrs", CHIKACYA + "rules/common/AppleCN.arrs"),
+        ("arrs", CHIKACYA + "rules/common/AppleServices.arrs"),
+        ("arrs", CHIKACYA + "rules/common/WeChat.arrs"),
+        ("arrs", CHIKACYA + "rules/common/Bilibili.arrs"),
+        ("arrs", CHIKACYA + "rules/common/ChinaDomain.arrs"),
+        ("arrs", CHIKACYA + "rules/common/Geosite_CN.arrs"),
+        ("arrs", CHIKACYA + "rules/common/ChinaIP.arrs"),
+        ("surge", SKK + "domestic.conf"),
+        ("surge", SKK + "direct.conf"),
+        ("v2ray", "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/apple-cn.txt"),
+    ],
+    "Global-Proxy": [
+        ("arrs", CHIKACYA + "rules/common/Microsoft.arrs"),
+        ("arrs", CHIKACYA + "rules/common/Cloudflare.arrs"),
+        ("arrs", CHIKACYA + "rules/common/Telegram.arrs"),
+        ("surge", BK7 + "Scholar/Scholar.list"),
+    ],
+}
+
+# Active modules whose companion Reject routing rules must be elevated into Reject-All
+# so Geosite_CN/ChinaIP no longer override them in Tier 2.
+ACTIVE_REJECT_MODULES = [
+    CHIKACYA + "modules/HTTPDNSBlock.amod",
+    CHIKACYA + "modules/QQMusicBlockAD.amod",
+    CHIKACYA + "modules/JDPriceUnlock.amod",
+    CHIKACYA + "modules/BilibiliBlockAD.amod",
+    CHIKACYA + "modules/XiaohongshuBlockAD.amod",
+    CHIKACYA + "modules/DidiBlockAD.amod",
+    CHIKACYA + "modules/AmapBlockAD.amod",
+    CHIKACYA + "modules/iRingoWeatherKitArg.amod",
+]
+
+SET_META = {
+    "AI-Suite": {
+        "name": "AI · 专线",
+        "routing": 0,
+        "description": "ChatGPT / Claude / Gemini / Grok / Muse / Meta / AI 客户端进程统一专线",
+    },
+    "Drive-Suite": {
+        "name": "网盘 · Google Drive",
+        "routing": 0,
+        "description": "Google Drive 桌面端进程 + Drive / Docs / Sheets / Slides 套件专属分流",
+    },
+    "Pinned-Proxy": {
+        "name": "主力 · 固定",
+        "routing": 0,
+        "description": "AppleProxy (保留 apple.news) / GitHub (精确无关键词) / Notion (含进程锁)",
+    },
+    "Reject-All": {
+        "name": "拦截 · 净化",
+        "routing": 2,
+        "description": "广告 / AWAvenue / PCDN / 搜狗隐私 / 活跃模块 Reject 提权收口 (含防误杀白名单)",
+    },
+    "Direct-All": {
+        "name": "直连 · 国内与学术",
+        "routing": 1,
+        "description": "Apple 精细直连 / 党政教育 / 法学学术 / 高频应用 / 国内大模型与 CN 域名 IP",
+    },
+    "Global-Proxy": {
+        "name": "代理 · 国际补充",
+        "routing": 0,
+        "description": "Tier 3 默认层: Microsoft / Cloudflare / Telegram IPv6 / 外文学术与 Z-Library",
+    },
+}
+
+AI_EXCLUDED = {
+    (2, "api.github.com"),
+    (2, "static.cloudflareinsights.com"),
+    (2, "identrust.com"),
+    (2, "anthropic.com.cn"),
+}
+
+PINNED_EXCLUDED = {
+    (3, "github"),  # Drop broad keyword to avoid false hits & Aho-Corasick overhead
+}
+
+DIRECT_EXCLUDED_PROCESSES = {
+    "clash", "clashx", "ss-local", "trojan", "trojan-go", "v2ray", "xray",
+    "privoxy", "cloudflared", "aria2c", "fdm", "folx",
+}
+
+# Only genuine host labels (ASCII letters/digits/hyphens/dots, punycode allowed).
+DOMAIN_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*$")
+THREE_OCTET_KW_RE = re.compile(r"^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.$")
+FULL_DOMAIN_KW_RE = re.compile(r"^[a-z0-9-]+(?:\.[a-z0-9-]+){2,}$")
+
+
+def fetch_text(url: str, retries: int = 3) -> str:
+    last_err: Optional[Exception] = None
+    for attempt in range(1, retries + 1):
+        try:
+            req = urllib.request.Request(
+                url,
+                headers={"User-Agent": "AnywhereRulesCompiler/1.0 (+https://github.com/HuYang-oss/anywhere-rules)"},
+            )
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                return resp.read().decode("utf-8", errors="replace")
+        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, OSError) as exc:
+            last_err = exc
+            if attempt < retries:
+                time.sleep(1.8 * attempt)
+    raise RuntimeError(f"Failed to fetch {url}: {last_err}")
+
+
+def normalize_domain(raw: str) -> Optional[str]:
+    d = raw.strip().lower().strip(".")
+    if d.startswith("*."):
+        d = d[2:]
+    if not d or "skk.moe" in d or "/" in d or ":" in d or " " in d:
+        return None
+    if not DOMAIN_RE.match(d):
+        return None
+    # Reject bare TLDs? Keep punycode TLDs like xn--zfr164b (政务) / xn--55qw42g (公益) and local/lan
+    return d
+
+
+def normalize_cidr(raw: str, expected_version: int) -> Optional[tuple[int, str]]:
+    s = raw.strip()
+    if "/" not in s:
+        s = s + ("/32" if expected_version == 4 else "/128")
+    try:
+        net = ipaddress.ip_network(s, strict=False)
+    except ValueError:
+        return None
+    if net.version != expected_version:
+        return None
+    return (0 if expected_version == 4 else 1, str(net))
+
+
+def normalize_rule(rtype: int, raw_val: str, source_tag: str = "") -> Optional[tuple[int, str]]:
+    val = raw_val.strip()
+    if not val:
+        return None
+    if rtype == 0:
+        return normalize_cidr(val, 4)
+    if rtype == 1:
+        return normalize_cidr(val, 6)
+    if rtype == 2:
+        d = normalize_domain(val)
+        return (2, d) if d else None
+    if rtype == 3:
+        kw = val.lower().strip()
+        if not kw or "skk.moe" in kw:
+            return None
+        # Optimization: convert WeChat 3-octet IPv4 prefix keywords (e.g. "101.226.211.") to IPv4 /24 CIDR
+        m3 = THREE_OCTET_KW_RE.match(kw)
+        if m3:
+            a, b, c = (int(x) for x in m3.groups())
+            if all(0 <= x <= 255 for x in (a, b, c)):
+                return (0, f"{a}.{b}.{c}.0/24")
+        # Optimization: promote full-domain keywords (e.g. "alkalimakersuite-pa.clients6.google.com", "cnki.net") to fast suffix rules
+        if (FULL_DOMAIN_KW_RE.match(kw) or (kw.count(".") == 1 and "." in kw and kw.endswith((".net", ".com", ".cn", ".org")))) and DOMAIN_RE.match(kw):
+            return (2, kw)
+        return (3, kw)
+    if rtype == 4:
+        proc = val[:-4] if val.lower().endswith(".app") else val
+        proc = proc.strip()
+        if not proc or "*" in proc:
+            return None
+        if source_tag == "Direct-All" and proc.lower() in DIRECT_EXCLUDED_PROCESSES:
+            return None
+        return (4, proc)
+    return None
+
+
+def parse_arrs(text: str, source_tag: str) -> set[tuple[int, str]]:
+    out: set[tuple[int, str]] = set()
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or line.startswith("//"):
+            continue
+        if "," not in line:
+            continue
+        head, tail = line.split(",", 1)
+        head = head.strip()
+        if "=" in head or not head.isdigit():
+            continue
+        rtype = int(head)
+        if rtype not in (0, 1, 2, 3, 4):
+            continue
+        norm = normalize_rule(rtype, tail, source_tag)
+        if norm:
+            out.add(norm)
+    return out
+
+
+def parse_surge(text: str, source_tag: str) -> set[tuple[int, str]]:
+    out: set[tuple[int, str]] = set()
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or line.startswith("//") or line.startswith(";"):
+            continue
+        if line.startswith("["):
+            continue
+        parts = [p.strip() for p in line.split(",")]
+        if len(parts) < 2:
+            continue
+        kind = parts[0].upper()
+        val = parts[1]
+        if kind in ("DOMAIN", "DOMAIN-SUFFIX"):
+            norm = normalize_rule(2, val, source_tag)
+        elif kind == "DOMAIN-KEYWORD":
+            norm = normalize_rule(3, val, source_tag)
+        elif kind == "IP-CIDR":
+            norm = normalize_rule(0, val, source_tag)
+        elif kind in ("IP-CIDR6", "IP6-CIDR"):
+            norm = normalize_rule(1, val, source_tag)
+        elif kind == "PROCESS-NAME":
+            norm = normalize_rule(4, val, source_tag)
+        else:
+            continue
+        if norm:
+            out.add(norm)
+    return out
+
+
+def parse_v2ray(text: str, source_tag: str) -> set[tuple[int, str]]:
+    out: set[tuple[int, str]] = set()
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        line = line.split("#", 1)[0].split("@", 1)[0].strip()
+        if not line or line.startswith("regexp:") or line.startswith("keyword:") or line.startswith("include:"):
+            continue
+        if line.startswith("full:"):
+            line = line[5:]
+        elif line.startswith("domain:"):
+            line = line[7:]
+        norm = normalize_rule(2, line, source_tag)
+        if norm:
+            out.add(norm)
+    return out
+
+
+def parse_amod_reject_rules(text: str) -> set[tuple[int, str]]:
+    """Extract only [Routing] blocks with routing = 2 (REJECT) from an Anywhere .amod module."""
+    out: set[tuple[int, str]] = set()
+    in_routing = False
+    is_reject = False
+    buf: list[str] = []
+
+    def flush() -> None:
+        if is_reject:
+            for item in buf:
+                head, tail = item.split(",", 1)
+                norm = normalize_rule(int(head.strip()), tail, "Reject-All")
+                if norm:
+                    out.add(norm)
+
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or line.startswith("//"):
+            continue
+        if line.startswith("[") and line.endswith("]"):
+            if in_routing:
+                flush()
+            in_routing = (line.lower() == "[routing]")
+            is_reject = False
+            buf = []
+            continue
+        if not in_routing:
+            continue
+        if "=" in line and ("," not in line or line.index("=") < line.index(",")):
+            k, v = (x.strip().lower() for x in line.split("=", 1))
+            if k == "routing":
+                is_reject = (v == "2")
+        elif "," in line:
+            head = line.split(",", 1)[0].strip()
+            if head in ("0", "1", "2", "3", "4"):
+                buf.append(line)
+    if in_routing:
+        flush()
+    return out
+
+
+def load_custom(filename: str, source_tag: str) -> set[tuple[int, str]]:
+    path = CUSTOM_DIR / filename
+    if not path.exists():
+        return set()
+    return parse_arrs(path.read_text(encoding="utf-8"), source_tag)
+
+
+def is_suffix_covered(domain: str, suffix_set: set[str]) -> bool:
+    parts = domain.split(".")
+    for i in range(len(parts)):
+        if ".".join(parts[i:]) in suffix_set:
+            return True
+    return False
+
+
+def safe_prune_suffixes(target: set[tuple[int, str]], opposing_suffixes: set[str]) -> tuple[set[tuple[int, str]], int]:
+    """Remove domain suffix d iff a strict ancestor p is in target and no opposing suffix lies in (p, d]."""
+    own_suffixes = {v for t, v in target if t == 2}
+    drop: set[tuple[int, str]] = set()
+    for d in own_suffixes:
+        parts = d.split(".")
+        for i in range(1, len(parts)):
+            parent = ".".join(parts[i:])
+            if parent in own_suffixes:
+                blocked = any(".".join(parts[j:]) in opposing_suffixes for j in range(0, i))
+                if not blocked:
+                    drop.add((2, d))
+                    break
+    return target - drop, len(drop)
+
+
+def safe_collapse_cidrs(
+    target: set[tuple[int, str]],
+    opposing_v4: list[ipaddress.IPv4Network],
+    opposing_v6: list[ipaddress.IPv6Network],
+) -> tuple[set[tuple[int, str]], int]:
+    """Collapse contiguous/overlapping CIDRs unless merged supernet would swallow an opposing subnet."""
+    non_ip = {r for r in target if r[0] not in (0, 1)}
+    removed = 0
+    result = set(non_ip)
+
+    for rtype, opp_list, cls in ((0, opposing_v4, ipaddress.IPv4Network), (1, opposing_v6, ipaddress.IPv6Network)):
+        nets = [cls(v, strict=False) for t, v in target if t == rtype]
+        if not nets:
+            continue
+        collapsed = list(ipaddress.collapse_addresses(nets))
+        # Verify safety: for any collapsed supernet that overlaps an opposing subnet, fall back to original nets inside it.
+        safe_out: list = []
+        for cnet in collapsed:
+            if any(opp.subnet_of(cnet) for opp in opp_list):
+                originals = [n for n in nets if n.subnet_of(cnet)]
+                # Remove exact duplicate / strict sub-only if no opposing sits between
+                safe_out.extend(sorted(set(originals)))
+            else:
+                safe_out.append(cnet)
+        dedup_out = set(safe_out)
+        removed += len(nets) - len(dedup_out)
+        for n in dedup_out:
+            result.add((rtype, str(n)))
+    return result, removed
+
+
+def estimate_zpayload_bytes(key: str, rules: list[tuple[int, str]]) -> int:
+    obj = {
+        "id": "00000000-0000-4000-8000-000000000000",
+        "name": SET_META[key]["name"],
+        "rules": [{"type": t, "value": v} for t, v in rules],
+        "subscriptionURL": RAW_BASE + f"{key}.arrs",
+        "updatedAt": 0,
+    }
+    return len(json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) + 1
+
+
+def sort_rules(rules: Iterable[tuple[int, str]]) -> list[tuple[int, str]]:
+    def key_fn(item: tuple[int, str]) -> tuple:
+        t, v = item
+        if t == 0:
+            net = ipaddress.IPv4Network(v, strict=False)
+            return (0, int(net.network_address), net.prefixlen, v)
+        if t == 1:
+            net = ipaddress.IPv6Network(v, strict=False)
+            return (1, int(net.network_address), net.prefixlen, v)
+        if t == 2:
+            return (2, v.count("."), v)
+        if t == 3:
+            return (3, v)
+        return (4, v.lower(), v)
+
+    return sorted(set(rules), key=key_fn)
+
+
+def simulate_match(
+    sets: dict[str, set[tuple[int, str]]],
+    domain: Optional[str] = None,
+    ip: Optional[str] = None,
+    process: Optional[str] = None,
+) -> tuple[Optional[str], str]:
+    """Equivalent Python simulator for Anywhere 3.1 TieredRouteMatcher + action(forProcess:)."""
+    tier2_order = ["AI-Suite", "Drive-Suite", "Pinned-Proxy", "Reject-All", "Direct-All"]
+    tier3_order = ["Global-Proxy"]
+    policy_of = {
+        "AI-Suite": "PINNED_AI",
+        "Drive-Suite": "PINNED_DRIVE",
+        "Pinned-Proxy": "PINNED_MAIN",
+        "Reject-All": "REJECT",
+        "Direct-All": "DIRECT",
+        "Global-Proxy": "DEFAULT_PROXY",
+    }
+
+    # Process match overrides and pins in Tier 2 -> Tier 3
+    if process:
+        pl = process.lower()
+        for tier_list in (tier2_order, tier3_order):
+            for sname in tier_list:
+                for t, v in sets[sname]:
+                    if t == 4 and v.lower() == pl:
+                        return sname, policy_of[sname]
+
+    if domain:
+        dl = domain.lower().strip(".")
+        parts = dl.split(".")
+        for tier_list in (tier2_order, tier3_order):
+            # 1) Deepest suffix match across tier
+            best_len = -1
+            best_set = None
+            for sname in tier_list:
+                suffixes = {v for t, v in sets[sname] if t == 2}
+                for i in range(len(parts)):
+                    cand = ".".join(parts[i:])
+                    if cand in suffixes and len(cand) > best_len:
+                        best_len = len(cand)
+                        best_set = sname
+            if best_set:
+                return best_set, policy_of[best_set]
+            # 2) Longest keyword match across tier
+            best_kw_len = -1
+            best_kw_set = None
+            for sname in tier_list:
+                for t, v in sets[sname]:
+                    if t == 3 and v in dl and len(v) > best_kw_len:
+                        best_kw_len = len(v)
+                        best_kw_set = sname
+            if best_kw_set:
+                return best_kw_set, policy_of[best_kw_set]
+
+    if ip:
+        addr = ipaddress.ip_address(ip)
+        rtype = 0 if addr.version == 4 else 1
+        cls = ipaddress.IPv4Network if addr.version == 4 else ipaddress.IPv6Network
+        for tier_list in (tier2_order, tier3_order):
+            best_prefix = -1
+            best_set = None
+            for sname in tier_list:
+                for t, v in sets[sname]:
+                    if t == rtype:
+                        net = cls(v, strict=False)
+                        if addr in net and net.prefixlen > best_prefix:
+                            best_prefix = net.prefixlen
+                            best_set = sname
+            if best_set:
+                return best_set, policy_of[best_set]
+
+    return None, "FALLBACK"
+
+
+def run_self_tests(sets: dict[str, set[tuple[int, str]]]) -> None:
+    # 1. Exact-key disjointness across all Tier 2 sets
+    t2_keys = ["AI-Suite", "Drive-Suite", "Pinned-Proxy", "Reject-All", "Direct-All"]
+    for i in range(len(t2_keys)):
+        for j in range(i + 1, len(t2_keys)):
+            a, b = t2_keys[i], t2_keys[j]
+            overlap = sets[a] & sets[b]
+            if overlap:
+                raise AssertionError(f"Tier-2 exact overlap between {a} and {b}: {list(overlap)[:10]}")
+
+    # 2. Functional regression test suite
+    cases = [
+        # AI · 专线
+        ({"domain": "chatgpt.com"}, "AI-Suite", "PINNED_AI"),
+        ({"domain": "sora.com"}, "AI-Suite", "PINNED_AI"),
+        ({"domain": "claude.ai"}, "AI-Suite", "PINNED_AI"),
+        ({"domain": "claude.com"}, "AI-Suite", "PINNED_AI"),
+        ({"domain": "claudeusercontent.com"}, "AI-Suite", "PINNED_AI"),
+        ({"domain": "modelcontextprotocol.io"}, "AI-Suite", "PINNED_AI"),
+        ({"domain": "gemini.google.com"}, "AI-Suite", "PINNED_AI"),
+        ({"domain": "clientservices.googleapis.com"}, "AI-Suite", "PINNED_AI"),
+        ({"domain": "alkalimakersuite-pa.clients6.google.com"}, "AI-Suite", "PINNED_AI"),
+        ({"domain": "grok.com"}, "AI-Suite", "PINNED_AI"),
+        ({"domain": "ai.meta.com"}, "AI-Suite", "PINNED_AI"),
+        ({"domain": "instagram.com"}, "AI-Suite", "PINNED_AI"),
+        ({"domain": "manus.im"}, "AI-Suite", "PINNED_AI"),
+        ({"process": "Antigravity"}, "AI-Suite", "PINNED_AI"),
+        ({"process": "Claude"}, "AI-Suite", "PINNED_AI"),
+        ({"process": "Muse"}, "AI-Suite", "PINNED_AI"),
+        # 网盘 · Google Drive
+        ({"domain": "drive.google.com"}, "Drive-Suite", "PINNED_DRIVE"),
+        ({"domain": "docs.google.com"}, "Drive-Suite", "PINNED_DRIVE"),
+        ({"process": "Google Drive"}, "Drive-Suite", "PINNED_DRIVE"),
+        # 主力 · 固定
+        ({"domain": "github.com"}, "Pinned-Proxy", "PINNED_MAIN"),
+        ({"domain": "api.github.com"}, "Pinned-Proxy", "PINNED_MAIN"),
+        ({"domain": "notion.so"}, "Pinned-Proxy", "PINNED_MAIN"),
+        ({"process": "Notion"}, "Pinned-Proxy", "PINNED_MAIN"),
+        ({"domain": "apple.news"}, "Pinned-Proxy", "PINNED_MAIN"),
+        ({"domain": "books.itunes.apple.com"}, "Pinned-Proxy", "PINNED_MAIN"),
+        # 拦截 · 净化（含此前被 Geosite_CN/ChinaIP 洗白的模块拦截规则）
+        ({"domain": "httpdns.alicdn.com"}, "Reject-All", "REJECT"),
+        ({"domain": "httpdns.baidu.com"}, "Reject-All", "REJECT"),
+        ({"domain": "dns.weixin.qq.com"}, "Reject-All", "REJECT"),
+        ({"ip": "203.107.1.33"}, "Reject-All", "REJECT"),
+        ({"domain": "e.qq.com"}, "Reject-All", "REJECT"),
+        ({"domain": "gdt.qq.com"}, "Reject-All", "REJECT"),
+        ({"domain": "jzt.jd.com"}, "Reject-All", "REJECT"),
+        ({"domain": "ad.12306.cn"}, "Reject-All", "REJECT"),
+        ({"domain": "p2cdn.com"}, "Reject-All", "REJECT"),
+        ({"domain": "mcdn.bilivideo.com"}, "Reject-All", "REJECT"),
+        # 直连 · 国内与学术 + 防误杀白名单
+        ({"domain": "www.gov.cn"}, "Direct-All", "DIRECT"),
+        ({"domain": "ehall.yibinu.edu.cn"}, "Direct-All", "DIRECT"),
+        ({"domain": "www.pkulaw.com"}, "Direct-All", "DIRECT"),
+        ({"domain": "www.pkulaw.cn"}, "Direct-All", "DIRECT"),
+        ({"domain": "www.faxin.cn"}, "Direct-All", "DIRECT"),
+        ({"domain": "www.ncpssd.org"}, "Direct-All", "DIRECT"),
+        ({"domain": "www.cnki.net"}, "Direct-All", "DIRECT"),
+        ({"domain": "www.apple.com"}, "Direct-All", "DIRECT"),
+        ({"domain": "apps.apple.com"}, "Direct-All", "DIRECT"),
+        ({"domain": "cdn-apple.com"}, "Direct-All", "DIRECT"),
+        ({"domain": "www.marginnote.com"}, "Direct-All", "DIRECT"),
+        ({"domain": "mineru.net"}, "Direct-All", "DIRECT"),
+        ({"domain": "openxlab.org.cn"}, "Direct-All", "DIRECT"),
+        ({"domain": "wetype.weixin.qq.com"}, "Direct-All", "DIRECT"),
+        ({"domain": "apd-pcdnwxlogin.teg.tencent-cloud.net"}, "Direct-All", "DIRECT"),
+        ({"domain": "wup.imtt.qq.com"}, "Direct-All", "DIRECT"),
+        ({"domain": "vi.l.qq.com"}, "Direct-All", "DIRECT"),
+        ({"domain": "cdn.bootcdn.net"}, "Direct-All", "DIRECT"),
+        ({"domain": "feishu.cn"}, "Direct-All", "DIRECT"),
+        ({"domain": "api.deepseek.com"}, "Direct-All", "DIRECT"),
+        ({"domain": "flomoapp.com"}, "Direct-All", "DIRECT"),
+        ({"process": "RustDesk"}, "Direct-All", "DIRECT"),
+        ({"process": "Feishu"}, "Direct-All", "DIRECT"),
+        # 代理 · 国际补充 (Tier 3)
+        ({"domain": "hotmail.com"}, "Global-Proxy", "DEFAULT_PROXY"),
+        ({"domain": "zotero.org"}, "Global-Proxy", "DEFAULT_PROXY"),
+        ({"domain": "immersivetranslate.com"}, "Global-Proxy", "DEFAULT_PROXY"),
+        ({"domain": "scholar.google.com"}, "Global-Proxy", "DEFAULT_PROXY"),
+        ({"domain": "z-library.sk"}, "Global-Proxy", "DEFAULT_PROXY"),
+        ({"process": "Z-Library"}, "Global-Proxy", "DEFAULT_PROXY"),
+        ({"ip": "2001:b28:f23c::1"}, "Global-Proxy", "DEFAULT_PROXY"),
+    ]
+
+    failures = []
+    for query, exp_set, exp_pol in cases:
+        got_set, got_pol = simulate_match(sets, **query)
+        if got_set != exp_set or got_pol != exp_pol:
+            failures.append(f"  FAIL {query}: expected ({exp_set}, {exp_pol}), got ({got_set}, {got_pol})")
+    if failures:
+        raise AssertionError("Self-test failed:\n" + "\n".join(failures))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--self-test", action="store_true", help="Run conflict & routing equivalence tests")
+    args = parser.parse_args()
+
+    print("==> Fetching upstream sources (parallel)...")
+    raw_sets: dict[str, set[tuple[int, str]]] = {k: set() for k in UPSTREAM_SOURCES}
+    fetch_stats: dict[str, int] = {}
+
+    tasks: list[tuple[str, str, str]] = []
+    for key, sources in UPSTREAM_SOURCES.items():
+        for kind, url in sources:
+            tasks.append((key, kind, url))
+    for murl in ACTIVE_REJECT_MODULES:
+        tasks.append(("Reject-All", "amod", murl))
+
+    def _fetch_one(item: tuple[str, str, str]) -> tuple[str, str, str, set[tuple[int, str]]]:
+        key, kind, url = item
+        text = fetch_text(url)
+        if kind == "arrs":
+            parsed = parse_arrs(text, key)
+        elif kind == "surge":
+            parsed = parse_surge(text, key)
+        elif kind == "v2ray":
+            parsed = parse_v2ray(text, key)
+        elif kind == "amod":
+            parsed = parse_amod_reject_rules(text)
+        else:
+            raise ValueError(f"Unknown source kind: {kind}")
+        return key, kind, url, parsed
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        for key, kind, url, parsed in pool.map(_fetch_one, tasks):
+            print(f"  [{key:12s}] {kind:5s} {len(parsed):6d} rules <- {url.split('/')[-1]}")
+            raw_sets[key].update(parsed)
+
+    # Load custom lists
+    custom_ai = load_custom("ai-suite.list", "AI-Suite")
+    custom_drive = load_custom("drive-suite.list", "Drive-Suite")
+    custom_pinned = load_custom("pinned-proxy.list", "Pinned-Proxy")
+    custom_reject = load_custom("reject-all.list", "Reject-All")
+    reject_allowlist = load_custom("reject-allowlist.list", "Direct-All")
+    custom_direct = load_custom("direct-all.list", "Direct-All")
+    custom_global = load_custom("global-proxy.list", "Global-Proxy")
+
+    raw_sets["AI-Suite"].update(custom_ai)
+    raw_sets["Drive-Suite"].update(custom_drive)
+    raw_sets["Pinned-Proxy"].update(custom_pinned)
+    raw_sets["Reject-All"].update(custom_reject)
+    raw_sets["Direct-All"].update(custom_direct)
+    raw_sets["Direct-All"].update(reject_allowlist)  # ensure allowlisted domains explicitly stay DIRECT
+    raw_sets["Global-Proxy"].update(custom_global)
+
+    # Also record pre-dedup raw counts
+    for k in raw_sets:
+        fetch_stats[k] = len(raw_sets[k])
+
+    # Explicit curation filters
+    raw_sets["AI-Suite"] -= AI_EXCLUDED
+    raw_sets["Pinned-Proxy"] -= PINNED_EXCLUDED
+    raw_sets["Direct-All"].discard((2, "apple.news"))
+    # Ensure Scholar/Global-Proxy never hijacks .cn or .edu.cn domains
+    raw_sets["Global-Proxy"] = {
+        r for r in raw_sets["Global-Proxy"]
+        if not (r[0] == 2 and (r[1] == "cn" or r[1].endswith(".cn")))
+    }
+
+    # Drop overly short risky keywords (< 5 chars) from Reject-All
+    raw_sets["Reject-All"] = {
+        r for r in raw_sets["Reject-All"]
+        if not (r[0] == 3 and len(r[1]) < 5)
+    }
+
+    # Remove allowlist from Reject-All (protects WeChat login, Tencent Video, BootCDN, MinerU)
+    allow_suffixes = {v for t, v in reject_allowlist if t == 2}
+    raw_sets["Reject-All"] -= reject_allowlist
+    # Also remove exact match if allowlist has a domain written as keyword
+    raw_sets["Reject-All"] = {
+        r for r in raw_sets["Reject-All"]
+        if not (r[0] == 2 and r[1] in allow_suffixes)
+    }
+
+    # Pass 1: Apple exact-direct whitelist priority over Pinned-Proxy (except apple.news)
+    apple_direct_keys = {
+        r for r in custom_direct
+        if r[0] == 2 and r[1] != "apple.news"
+    }
+    raw_sets["Pinned-Proxy"] -= apple_direct_keys
+
+    # Pass 2: Strict Tier-2 exact-key disjointness
+    # Precedence: AI-Suite > Drive-Suite > Pinned-Proxy > Reject-All > Direct-All
+    # (Then Tier 3 Global-Proxy excludes exact duplicates already handled in Tier 2)
+    priority_order = ["AI-Suite", "Drive-Suite", "Pinned-Proxy", "Reject-All", "Direct-All", "Global-Proxy"]
+    claimed: set[tuple[int, str]] = set()
+    disjoint_sets: dict[str, set[tuple[int, str]]] = {}
+    conflict_removed: dict[str, int] = {}
+    for k in priority_order:
+        before = len(raw_sets[k])
+        kept = raw_sets[k] - claimed
+        disjoint_sets[k] = kept
+        conflict_removed[k] = before - len(kept)
+        claimed.update(kept)
+
+    # Pass 3 & 4: Mathematically safe Trie suffix subsumption & Patricia CIDR collapse
+    # Note: Global-Proxy (Tier 3) is pruned only against itself; Tier-2 sets are pruned against all other Tier-2 sets.
+    tier2_keys = ["AI-Suite", "Drive-Suite", "Pinned-Proxy", "Reject-All", "Direct-All"]
+    optimized_sets: dict[str, set[tuple[int, str]]] = {}
+    pruned_suffix_counts: dict[str, int] = {}
+    collapsed_cidr_counts: dict[str, int] = {}
+
+    for k in tier2_keys:
+        others = set().union(*(disjoint_sets[o] for o in tier2_keys if o != k))
+        opp_suffixes = {v for t, v in others if t == 2}
+        opp_v4 = [ipaddress.IPv4Network(v, strict=False) for t, v in others if t == 0]
+        opp_v6 = [ipaddress.IPv6Network(v, strict=False) for t, v in others if t == 1]
+
+        s1, p_suf = safe_prune_suffixes(disjoint_sets[k], opp_suffixes)
+        s2, p_ip = safe_collapse_cidrs(s1, opp_v4, opp_v6)
+        optimized_sets[k] = s2
+        pruned_suffix_counts[k] = p_suf
+        collapsed_cidr_counts[k] = p_ip
+
+    # Tier 3 Global-Proxy
+    s1, p_suf = safe_prune_suffixes(disjoint_sets["Global-Proxy"], set())
+    s2, p_ip = safe_collapse_cidrs(s1, [], [])
+    optimized_sets["Global-Proxy"] = s2
+    pruned_suffix_counts["Global-Proxy"] = p_suf
+    collapsed_cidr_counts["Global-Proxy"] = p_ip
+
+    # Pass 5: Self-test before writing anything
+    if args.self_test:
+        print("==> Running TieredRouteMatcher self-tests...")
+        run_self_tests(optimized_sets)
+        print("  Self-tests PASSED (0 Tier-2 overlaps, all routing assertions matched).")
+
+    # Pass 6: Write .arrs outputs and enforce CloudKit payload size hard gate
+    RULES_DIR.mkdir(parents=True, exist_ok=True)
+    generated_at = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M:%S +0800")
+    stats = {"generated_at": generated_at, "cloudkit_hard_limit": CLOUDKIT_HARD_LIMIT, "cloudkit_safe_limit": CLOUDKIT_SAFE_LIMIT, "sets": {}}
+
+    for k in priority_order:
+        meta = SET_META[k]
+        rules = sort_rules(optimized_sets[k])
+        type_counts = dict(sorted(collections.Counter(str(t) for t, _ in rules).items()))
+        est_bytes = estimate_zpayload_bytes(k, rules)
+
+        if len(rules) > MAX_RULE_COUNT:
+            raise RuntimeError(f"{k} exceeds max rule count: {len(rules)} > {MAX_RULE_COUNT}")
+        if est_bytes >= CLOUDKIT_SAFE_LIMIT:
+            raise RuntimeError(
+                f"{k} exceeds CloudKit safe payload limit: {est_bytes} >= {CLOUDKIT_SAFE_LIMIT} (hard limit {CLOUDKIT_HARD_LIMIT})"
+            )
+
+        out_path = RULES_DIR / f"{k}.arrs"
+        header = [
+            f"# NAME: {meta['name']}",
+            f"# ID: {k}",
+            "# GENERATED-FOR: Anywhere 3.1+ Routing Rule Set",
+            f"# DESCRIPTION: {meta['description']}",
+            f"# RULES: {len(rules)}",
+            f"# EST-ZPAYLOAD-BYTES: {est_bytes}",
+            f"# TYPES: {json.dumps(type_counts, sort_keys=True)}",
+            "",
+            f"name = {meta['name']}",
+            f"routing = {meta['routing']}",
+            "",
+        ]
+        body = [f"{t}, {v}" for t, v in rules]
+        out_path.write_text("\n".join(header + body) + "\n", encoding="utf-8")
+
+        stats["sets"][k] = {
+            "name": meta["name"],
+            "routing": meta["routing"],
+            "raw_merged_count": fetch_stats[k],
+            "conflict_dedup_removed": conflict_removed[k],
+            "trie_suffix_pruned": pruned_suffix_counts[k],
+            "cidr_collapsed": collapsed_cidr_counts[k],
+            "final_rules": len(rules),
+            "types": type_counts,
+            "file_bytes": out_path.stat().st_size,
+            "est_zpayload_bytes": est_bytes,
+            "cloudkit_headroom_bytes": CLOUDKIT_HARD_LIMIT - est_bytes,
+        }
+        print(
+            f"  [OUT] {k:12s}.arrs | rules={len(rules):6d} | types={type_counts} | "
+            f"est_zpayload={est_bytes:7d}B ({est_bytes/CLOUDKIT_HARD_LIMIT*100:4.1f}% of 900KB)"
+        )
+
+    (RULES_DIR / "stats.json").write_text(json.dumps(stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("==> Build completed successfully.")
+
+
+if __name__ == "__main__":
+    main()

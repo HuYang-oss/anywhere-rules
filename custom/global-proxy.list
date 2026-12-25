@@ -1,0 +1,25 @@
+# 代理 · 国际补充（Tier 3 默认层）— 外文阅读、文献同步与工具补充
+# 说明：上游已自动拉取 Microsoft / Cloudflare / Telegram (含 IPv6 DC) / Scholar，并剔除已在 Direct-All 或 .cn/.edu.cn 下的域名。
+
+# macOS 客户端进程锁定
+4, Z-Library
+4, Telegram
+
+# Z-Library / Anna's Archive / Sci-Hub 常用域名
+2, singlelogin.re
+2, singlelogin.rs
+2, z-library.sk
+2, z-lib.gs
+2, z-lib.fm
+2, 1lib.sk
+2, annas-archive.org
+2, annas-archive.li
+2, annas-archive.se
+2, sci-hub.se
+2, sci-hub.st
+2, sci-hub.ru
+
+# 外文研究与效率工具
+2, zotero.org
+2, immersivetranslate.com
+2, obsidian.md

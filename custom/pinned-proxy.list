@@ -1,0 +1,21 @@
+# 主力 · 固定 — 个人补充与 macOS 进程规则
+# 说明：上游已自动拉取 AppleProxy / GitHub (去关键词) / Notion，并预剔除 Apple 精确直连白名单（保留 apple.news 走代理）。
+
+# Notion macOS 桌面客户端进程锁定
+4, Notion
+
+# Notion 核心域名与日志上报补充
+2, notion.so
+2, notion.com
+2, notion.site
+2, notionusercontent.com
+2, makenotion.com
+2, notion-static.com
+2, http-inputs-notion.splunkcloud.com
+
+# 确保 GitHub API 与主站统一走本组（避免被拆分到 AI 专线）
+2, api.github.com
+2, individual.githubcopilot.com
+
+# Apple News 必须走代理（修复旧 AppleServices 将 apple.news 误判为直连的问题）
+2, apple.news

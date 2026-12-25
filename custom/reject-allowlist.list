@@ -1,0 +1,22 @@
+# 防误杀白名单：这里列出的域名/IP 绝不会进入 Reject-All，优先保护正常业务与公共静态资源。
+
+# 微信与腾讯视频核心功能（原由上方直连集保护）
+2, apd-pcdnwxlogin.teg.tencent-cloud.net
+2, wup.imtt.qq.com
+2, vi.l.qq.com
+2, fairplay.l.qq.com
+2, livew.l.qq.com
+
+# 国内高校/政务网页常用公共前端静态资源 CDN
+2, bootcdn.net
+2, bootcss.com
+2, staticfile.org
+2, staticfile.net
+2, baomitu.com
+2, loli.net
+
+# 科研/学习工具保护（防止广告规则误杀）
+2, openxlab.org.cn
+2, mineru.net
+2, mineru.org.cn
+2, shlab.tech

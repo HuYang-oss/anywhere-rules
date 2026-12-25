@@ -1,0 +1,24 @@
+# AI · 专线 — 个人补充与 macOS 进程规则
+# 说明：上游已自动拉取 ChatGPT / Claude / Gemini / Grok / Muse / Perplexity / Cursor / AI / Meta-Apps / Instagram / Facebook。
+# 类型：0=IPv4 CIDR, 1=IPv6 CIDR, 2=域名后缀, 3=域名关键词, 4=macOS 进程名
+
+# macOS 客户端进程锁定（Anywhere 3.1 同时匹配 executableName 与 applicationName）
+4, antigravity
+4, Antigravity IDE
+4, Gemini
+4, Muse
+4, claude
+4, chatgpt
+4, codex
+4, cursor
+
+# 新兴高质量 AI 服务补充
+2, manus.im
+2, manus.ai
+2, manuscdn.com
+2, genspark.ai
+2, mistral.ai
+2, cohere.com
+2, cohere.ai
+2, openrouter.ai
+2, groq.com

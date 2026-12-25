@@ -1,0 +1,25 @@
+# 网盘 · Google Drive — 桌面端 + 网页端 / Docs 套件专属分流
+# 接管桌面客户端进程与 Drive/Docs 专属域；更深的 Gemini *.clients6.google.com 子后缀在同层自动优先。
+
+4, Google Drive
+2, googledrive.com
+2, drive.google.com
+2, drive.usercontent.google.com
+2, drive-data-export.usercontent.google.com
+2, drive-data-export-eu.usercontent.google.com
+2, drive-thirdparty.googleusercontent.com
+3, -docs.googleusercontent.com
+2, drivefrontend-pa.googleapis.com
+2, drive.googleapis.com
+2, driveactivity.googleapis.com
+2, drivelabels.googleapis.com
+2, appsitemsuggest-pa.googleapis.com
+2, workspaceevents.googleapis.com
+2, docs.google.com
+2, sheets.google.com
+2, slides.google.com
+2, forms.google.com
+2, www.googleapis.com
+2, clients6.google.com
+2, docs.googleusercontent.com
+2, lh3.googleusercontent.com
