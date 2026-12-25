@@ -2,9 +2,9 @@
 # ID: Pinned-Proxy
 # GENERATED-FOR: Anywhere 3.1+ Routing Rule Set
 # DESCRIPTION: AppleProxy (保留 apple.news) / GitHub (精确无关键词) / Notion (含进程锁)
-# RULES: 60
-# EST-ZPAYLOAD-BYTES: 32271
-# TYPES: {"2": 59, "4": 1}
+# RULES: 67
+# EST-ZPAYLOAD-BYTES: 32508
+# TYPES: {"2": 66, "4": 1}
 
 name = 主力 · 固定
 routing = 0
@@ -16,9 +16,13 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, atom.io
 2, dependabot.com
 2, digicert.com
+2, gh.io
 2, ghcr.io
+2, ghe.com
 2, git.io
+2, github.ai
 2, github.blog
+2, github.career
 2, github.com
 2, github.community
 2, github.dev
@@ -30,11 +34,13 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, githubnext.com
 2, githubpreview.dev
 2, githubstatus.com
+2, githubsupport.com
 2, githubuniverse.com
 2, githubusercontent.com
 2, makenotion.com
 2, myoctocat.com
 2, notion-static.com
+2, notion-status.com
 2, notion.com
 2, notion.new
 2, notion.site
@@ -43,6 +49,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, npm.community
 2, npmjs.com
 2, npmjs.org
+2, octocaptcha.com
 2, opensource.guide
 2, rawgit.com
 2, rawgithub.com

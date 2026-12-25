@@ -2,9 +2,9 @@
 # ID: Global-Proxy
 # GENERATED-FOR: Anywhere 3.1+ Routing Rule Set
 # DESCRIPTION: Tier 3 默认层: Microsoft / Cloudflare / Telegram IPv6 / 外文学术与 Z-Library
-# RULES: 397
-# EST-ZPAYLOAD-BYTES: 46876
-# TYPES: {"0": 24, "1": 11, "2": 356, "3": 4, "4": 2}
+# RULES: 398
+# EST-ZPAYLOAD-BYTES: 46912
+# TYPES: {"0": 24, "1": 11, "2": 357, "3": 4, "4": 2}
 
 name = 代理 · 国际补充
 routing = 0
@@ -179,6 +179,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, gfx.ms
 2, ggsrv.com
 2, graph.org
+2, heinonline.org
 2, hindawi.com
 2, hk1lib.org
 2, hotmail.com
