@@ -2,9 +2,9 @@
 # ID: Pinned-Proxy
 # GENERATED-FOR: Anywhere 3.1+ Routing Rule Set
 # DESCRIPTION: AppleProxy (保留 apple.news) / GitHub (精确无关键词) / Notion / Z-Library (含进程锁)
-# RULES: 109
-# EST-ZPAYLOAD-BYTES: 33870
-# TYPES: {"2": 107, "4": 2}
+# RULES: 126
+# EST-ZPAYLOAD-BYTES: 34575
+# TYPES: {"2": 124, "4": 2}
 
 name = 主力 · 固定
 routing = 0
@@ -96,27 +96,44 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, zlibrary-801314.se
 2, zlibrary-asia.se
 2, zlibrary-ru.se
+2, apple-relay.apple.com
+2, apple-relay.cloudflare.com
+2, apple-relay.fastly-edge.com
 2, apple.comscoreresearch.com
 2, blobstore.apple.com
+2, books.apple.com
+2, cp4.cloudflare.com
 2, developer.apple.com
 2, devimages-cdn.apple.com
 2, devstreaming-cdn.apple.com
+2, guzzoni.apple.com
 2, http-inputs-notion.splunkcloud.com
 2, itunes.apple.com
 2, lookup-api.apple.com
+2, ls.apple.com
 2, mask-api.icloud.com
+2, mask-h2.icloud.com
+2, mask-t.apple-dns.net
+2, mask.apple-dns.net
+2, mask.icloud.com
 2, news-assets.apple.com
+2, news-client-search.apple.com
 2, news-client.apple.com
 2, news-edge.apple.com
 2, news-events.apple.com
+2, news-sports-events.apple.com
+2, news-todayconfig-edge.apple.com
+2, news.apple.com
+2, podcasts.apple.com
+2, siri.apple.com
+2, smoot.apple.com
 2, testflight.apple.com
 2, tv.apple.com
 2, tv.applemusic.com
-2, api-glb-sea.smoot.apple.com
 2, github-atom-io-herokuapp-com.freetls.fastly.net
 2, github-avatars.oss-cn-hongkong.aliyuncs.com
 2, github-cloud.s3.amazonaws.com
-2, gspe1-ssl.ls.apple.com
 2, js-cdn.music.apple.com
+2, mask-api.fe.apple-dns.net
 4, Notion
 4, Z-Library

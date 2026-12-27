@@ -2,9 +2,9 @@
 # ID: Direct-All
 # GENERATED-FOR: Anywhere 3.1+ Routing Rule Set
 # DESCRIPTION: Apple 精细直连 / 党政教育 / 法学学术 / 高频应用 / 国内大模型与 CN 域名 IP
-# RULES: 13549
-# EST-ZPAYLOAD-BYTES: 501600
-# TYPES: {"0": 4165, "1": 1303, "2": 8047, "3": 8, "4": 26}
+# RULES: 13577
+# EST-ZPAYLOAD-BYTES: 502844
+# TYPES: {"0": 4165, "1": 1303, "2": 8075, "3": 8, "4": 26}
 
 name = 直连 · 国内与学术
 routing = 1
@@ -5559,10 +5559,12 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, 123624.com
 2, 123641.com
 2, 12365auto.com
+2, 123684.com
 2, 12371.cn
 2, 12377.cn
 2, 123842.com
 2, 123860.com
+2, 123865.com
 2, 123912.com
 2, 123952.com
 2, 123957.com
@@ -10527,6 +10529,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, newstjk.com
 2, newupbank.com
 2, newyx.net
+2, nexitech.cn
 2, nextstudios.com
 2, nextvid.net
 2, nextworkshop.net
@@ -13385,8 +13388,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, api.goodnotescloud.com
 2, app.adjust.com
 2, app.appsflyer.com
-2, apple-relay.cloudflare.com
-2, apple-relay.fastly-edge.com
 2, assets.msn.cn
 2, assets1.xboxlive.cn
 2, assets2.xboxlive.cn
@@ -13398,7 +13399,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, cn.alibabacloud.com
 2, config.ubnt.com
 2, console.gl-inet.com
-2, cp4.cloudflare.com
 2, crl3.digicert.com
 2, crl4.digicert.com
 2, ctdsb.clouddiffuse.xyz
@@ -13407,6 +13407,8 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, dl.google.com
 2, dl.pinyuncloud.com
 2, dl.ubnt.com
+2, download.parallels.cn
+2, download.windowsupdate.com
 2, end-api.shallow.ink
 2, end.shallow.ink
 2, hotspot.cslwifi.com
@@ -13428,6 +13430,8 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, ocsp.digicert.com
 2, ocsp.globalsign.com
 2, ocsp2.globalsign.com
+2, officecdn.microsoft.com
+2, officecdnmac.microsoft.com
 2, public.localsend.org
 2, qq.cn.com
 2, redirector.gvt1.com
@@ -13438,6 +13442,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, status.alibabacloud.com
 2, steam.clngaa.com
 2, steam.ksyna.com
+2, storeedge.microsoft.com
 2, tgk-wcaime.wahlap.com
 2, time.izatcloud.net
 2, time.xtracloud.net
@@ -13466,12 +13471,30 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, 29.172.in-addr.arpa
 2, 30.172.in-addr.arpa
 2, 31.172.in-addr.arpa
+2, aod.itunes.apple.com
 2, api.smoot.apple.cn
+2, cn-ssl.ls.apple.com
 2, cn.download.nvidia.com
+2, cn.ls.apple.com
 2, cn.pool.ntp.org
 2, dl.l.google.com
 2, download.developer.apple.com
+2, download.prss.microsoft.com
+2, download.visualstudio.microsoft.com
+2, downloads.prss.microsoft.com
 2, fairplay.l.qq.com
+2, gsp10-ssl-cn.ls.apple.com
+2, gsp11-cn.ls.apple.com
+2, gsp12-cn.ls.apple.com
+2, gsp13-cn.ls.apple.com
+2, gsp4-cn.ls.apple.com
+2, gsp5-cn.ls.apple.com
+2, gsp85-cn-ssl.ls.apple.com
+2, gspe11-2-cn-ssl.ls.apple.com
+2, gspe19-2-cn-ssl.ls.apple.com
+2, gspe19-cn-ssl.ls.apple.com
+2, gspe19-cn.ls.apple.com
+2, gspe79-cn-ssl.ls.apple.com
 2, gstore.val.manlaxy.com
 2, iosapps.itunes.apple.com
 2, itunes-apple.com.akadns.net
@@ -13481,9 +13504,12 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, log.v2.hunantv.com
 2, m.aty.sohu.com
 2, media.cdn.queniuqe.com
+2, mvod.itunes.apple.com
+2, osxapps.itunes.apple.com
 2, p.aty.sohu.com
 2, prod-support.apple-support.akadns.net
 2, push-apple.com.akadns.net
+2, streamingaudio.itunes.apple.com
 2, support-china.apple-support.akadns.net
 2, vd.l.qq.com
 2, vi.l.qq.com
@@ -13520,6 +13546,8 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, updates-http.cdn-apple.com.akadns.net
 2, valid.origin-apple.com.akadns.net
 2, weather-data.apple.com.akadns.net
+2, b.c2r.ts.cdn.office.net
+2, f.c2r.ts.cdn.office.net
 2, store.storeimages.apple.com.akadns.net
 2, cl2.apple.com.edgekey.net.globalredir.akadns.net
 2, images.apple.com.edgekey.net.globalredir.akadns.net
