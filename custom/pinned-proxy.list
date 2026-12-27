@@ -75,3 +75,44 @@
 2, githubsupport.com
 2, octocaptcha.com
 2, notion-status.com
+
+# === MacOverseas (Mac解锁助手) 外区解锁联动（方案 A）===
+# 注：保留 gateway.icloud.com 与 apple-dns.net 在 Direct-All，保留 cdn-apple.com 直连防模型下载卡 13%；
+#     不加 aiProcesses 进程锁，避免 modelmanagerd 把 cdn-apple.com 一并拉进代理。
+# Apple 地图 / 定位 / 地理配置（国内 *-cn*.ls.apple.com 仍由 Direct-All 更深后缀保持直连）
+2, ls.apple.com
+# 压过上游 Loyalsoldier/apple-cn.txt 中非 -cn 的国际地图/Siri 子域，防回落直连
+2, gspe21-ssl.ls.apple.com
+2, gspe35-ssl.ls.apple.com
+
+# Apple News & News+（其余 news-edge/news-client/news-events/news-assets/apple.news 已覆盖）
+2, news-todayconfig-edge.apple.com
+2, news-client-search.apple.com
+2, news-sports-events.apple.com
+2, news.apple.com
+
+# Siri / 聚焦搜索建议 / Apple Intelligence PCC 私有云中继
+2, guzzoni.apple.com
+2, smoot.apple.com
+2, guzzoni.smoot.apple.com
+2, siri.apple.com
+2, probe.siri.apple.com
+2, seed.siri.apple.com
+2, seed-sequoia.siri.apple.com
+2, seed-swallow.siri.apple.com
+2, cp4.cloudflare.com
+2, apple-relay.apple.com
+2, apple-relay.cloudflare.com
+2, apple-relay.fastly-edge.com
+2, apple-relay.mask.apple-dns.net
+
+# iCloud Private Relay / OHTTP 隐私中继（mask-api.icloud.com 已由上游 AppleProxy 覆盖）
+2, mask.icloud.com
+2, mask-h2.icloud.com
+2, mask-api.fe.apple-dns.net
+2, mask.apple-dns.net
+2, mask-t.apple-dns.net
+
+# Apple 媒体套件（tv.apple.com / uts-api.itunes.apple.com 已由上游 AppleProxy 覆盖）
+2, books.apple.com
+2, podcasts.apple.com

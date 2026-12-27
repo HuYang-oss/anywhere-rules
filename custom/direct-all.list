@@ -1,24 +1,17 @@
 # 直连 · 国内与学术 — 个人精细白名单与高频效率应用补充
 # 说明：本文件不包含任何个人服务器公网 IP 或敏感信息。
 
-# === 1. Apple 精细直连（原 Apple-System-Direct-Override + Apple-Core-Direct + captive）===
+# === 1. Apple 精细直连（保留 gateway.icloud.com / apple-dns.net / cdn-apple.com；ls/mask/apple-relay/cp4 已按 MacOverseas 方案 A 迁至 pinned-proxy.list）===
 2, captive.apple.com
 2, www.apple.com
 2, weatherkit.apple.com
 2, push.apple.com
-2, configuration.ls.apple.com
 2, gsas.apple.com
 2, p145-contacts.icloud.com
 2, p128-sharedstreams.icloud.com
 2, cdn.apple-cloudkit.com
 2, cvws.icloud-content.com
 2, apple-dns.net
-2, mask.icloud.com
-2, mask-h2.icloud.com
-2, apple-relay.cloudflare.com
-2, apple-relay.fastly-edge.com
-2, cp4.cloudflare.com
-2, apple-relay.apple.com
 2, gateway.icloud.com
 2, p145-caldav.icloud.com
 2, sylvan.apple.com
