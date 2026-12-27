@@ -2,9 +2,9 @@
 # ID: Direct-All
 # GENERATED-FOR: Anywhere 3.1+ Routing Rule Set
 # DESCRIPTION: Apple 精细直连 / 党政教育 / 法学学术 / 高频应用 / 国内大模型与 CN 域名 IP
-# RULES: 13548
-# EST-ZPAYLOAD-BYTES: 501568
-# TYPES: {"0": 4165, "1": 1303, "2": 8046, "3": 8, "4": 26}
+# RULES: 13549
+# EST-ZPAYLOAD-BYTES: 501600
+# TYPES: {"0": 4165, "1": 1303, "2": 8047, "3": 8, "4": 26}
 
 name = 直连 · 国内与学术
 routing = 1
@@ -11491,6 +11491,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, sslibrary.com
 2, sspai.com
 2, ssports.com
+2, ssrcdn.com
 2, ssreader.cn
 2, ssvideo.cn
 2, stage1st.com

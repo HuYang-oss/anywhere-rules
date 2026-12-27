@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26 09:04:59 +0800",
+  "generated_at": "2026-12-27 08:37:30 +0800",
   "cloudkit_hard_limit": 900000,
   "cloudkit_safe_limit": 750000,
   "sets": {
@@ -85,23 +85,23 @@
     "Direct-All": {
       "name": "直连 · 国内与学术",
       "routing": 1,
-      "raw_merged_count": 15030,
+      "raw_merged_count": 15031,
       "conflict_dedup_removed": 201,
       "trie_suffix_pruned": 1028,
       "cidr_collapsed": 252,
-      "final_rules": 13548,
+      "final_rules": 13549,
       "types": {
         "0": 4165,
         "1": 1303,
-        "2": 8046,
+        "2": 8047,
         "3": 8,
         "4": 26
       },
-      "file_bytes": 257853,
+      "file_bytes": 257867,
       "icon_light_bytes": 9713,
       "icon_dark_bytes": 9751,
-      "est_zpayload_bytes": 501568,
-      "cloudkit_headroom_bytes": 398432
+      "est_zpayload_bytes": 501600,
+      "cloudkit_headroom_bytes": 398400
     },
     "Global-Proxy": {
       "name": "代理 · 国际补充",
