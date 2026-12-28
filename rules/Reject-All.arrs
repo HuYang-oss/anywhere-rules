@@ -2,9 +2,9 @@
 # ID: Reject-All
 # GENERATED-FOR: Anywhere 3.1+ Routing Rule Set
 # DESCRIPTION: 广告 / AWAvenue / PCDN / 搜狗隐私 / 活跃模块 Reject 提权收口 (含防误杀白名单)
-# RULES: 7521
-# EST-ZPAYLOAD-BYTES: 300291
-# TYPES: {"0": 39, "1": 4, "2": 7472, "3": 3, "4": 3}
+# RULES: 7528
+# EST-ZPAYLOAD-BYTES: 300579
+# TYPES: {"0": 39, "1": 4, "2": 7479, "3": 3, "4": 3}
 
 name = 拦截 · 净化
 routing = 2
@@ -5826,6 +5826,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, ad.hzyoka.com
 2, ad.jiemian.com
 2, ad.maoyan.com
+2, ad.nbxskeji.com
 2, ad.parkvv.com
 2, ad.period-calendar.com
 2, ad.qingting.fm
@@ -6831,6 +6832,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, recmd-cmp.hismarttv.com
 2, regist.fotoable.com
 2, report.dxunion.cn
+2, report.shunchangzhixing.com
 2, report.tencentmusic.com
 2, resolve.umeng.com
 2, resource-cmp.hismarttv.com
@@ -6870,6 +6872,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, scs.openspeech.cn
 2, sdd.hi1718.com
 2, sdk-ab-config.qquanquan.com
+2, sdk-adx.shanghailingye.cn
 2, sdk-track.66mobi.com
 2, sdk.adhuanxiao.com
 2, sdk.cferw.com
@@ -6953,6 +6956,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, thetestpage.39.net
 2, tk.504pk.com
 2, tk.statisticslinks.com
+2, tm.sigmob.cn
 2, tnc0-bjlgy.zijieapi.com
 2, tnc3-aliec1.toutiaoapi.com
 2, tnc3-aliec2.bytedance.com
@@ -6981,6 +6985,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, tracker.gitee.com
 2, tracking.miui.com
 2, tracklog.58.com
+2, tstatic.66mobi.com
 2, tt.biquge.la
 2, tt123.eastday.com
 2, tthr.apple.com
@@ -6999,6 +7004,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, udd1i5.zhihu.com
 2, uedas.qidian.com
 2, ulog-sdk.gifshow.com
+2, ulog-sdk.ksapisrv.com
 2, ulogjs.gifshow.com
 2, ulogs.umeng.com
 2, ulogs.umengcloud.com
@@ -7434,6 +7440,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, umengjmacs.m.taobao.com
 2, union-record.oss-cn-zhangjiakou.aliyuncs.com
 2, union.china.com.cn
+2, union.eff.qq.com
 2, v1-ad.video.yximgs.com
 2, v1.log.moji.com
 2, v2-ad.video.yximgs.com
