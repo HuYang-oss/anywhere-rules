@@ -116,3 +116,14 @@
 # Apple 媒体套件（tv.apple.com / uts-api.itunes.apple.com 已由上游 AppleProxy 覆盖）
 2, books.apple.com
 2, podcasts.apple.com
+
+# GitHub 官方存放/验证地址与 Z-Library 新镜像（2026-12-28 周一巡检交叉比对，Jing 确认合入）
+2, github-production-release-asset-2e65be.s3.amazonaws.com
+2, github-production-repository-file-5c1aeb.s3.amazonaws.com
+2, github-production-repository-image-32fea6.s3.amazonaws.com
+2, github-production-upload-manifest-file-7fdce7.s3.amazonaws.com
+2, github-production-user-asset-6210df.s3.amazonaws.com
+2, github-api.arkoselabs.com
+2, z-library.se
+2, singlelogin.site
+2, 1lib.cz
