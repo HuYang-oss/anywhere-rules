@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29 11:37:37 +0800",
+  "generated_at": "2026-12-30 03:53:11 +0800",
   "cloudkit_hard_limit": 900000,
   "cloudkit_safe_limit": 750000,
   "sets": {
@@ -10,19 +10,19 @@
       "conflict_dedup_removed": 0,
       "trie_suffix_pruned": 16,
       "cidr_collapsed": 2,
-      "final_rules": 635,
+      "final_rules": 634,
       "types": {
         "0": 84,
         "1": 44,
         "2": 494,
         "3": 5,
-        "4": 8
+        "4": 7
       },
-      "file_bytes": 39934,
+      "file_bytes": 39924,
       "icon_light_bytes": 9189,
       "icon_dark_bytes": 10720,
-      "est_zpayload_bytes": 51255,
-      "cloudkit_headroom_bytes": 848745
+      "est_zpayload_bytes": 51227,
+      "cloudkit_headroom_bytes": 848773
     },
     "Drive-Suite": {
       "name": "网盘 · Google Drive",
@@ -85,9 +85,9 @@
     "Direct-All": {
       "name": "直连 · 国内与学术",
       "routing": 1,
-      "raw_merged_count": 15044,
+      "raw_merged_count": 15045,
       "conflict_dedup_removed": 209,
-      "trie_suffix_pruned": 1005,
+      "trie_suffix_pruned": 1006,
       "cidr_collapsed": 252,
       "final_rules": 13577,
       "types": {
