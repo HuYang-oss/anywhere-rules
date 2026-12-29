@@ -157,6 +157,7 @@ AI_EXCLUDED = {
     (2, "static.cloudflareinsights.com"),
     (2, "identrust.com"),
     (2, "anthropic.com.cn"),
+    (4, "claude"),  # Avoid process override hijacking Bailian / DeepSeek direct routes
 }
 
 PINNED_EXCLUDED = {
@@ -674,7 +675,7 @@ def run_self_tests(sets: dict[str, set[tuple[int, str]]]) -> None:
         ({"domain": "instagram.com"}, "AI-Suite", "PINNED_AI"),
         ({"domain": "manus.im"}, "AI-Suite", "PINNED_AI"),
         ({"process": "Antigravity"}, "AI-Suite", "PINNED_AI"),
-        ({"process": "Claude"}, "AI-Suite", "PINNED_AI"),
+        ({"domain": "api.anthropic.com", "process": "claude"}, "AI-Suite", "PINNED_AI"),
         ({"process": "Muse"}, "AI-Suite", "PINNED_AI"),
         # 网盘 · Google Drive
         ({"domain": "drive.google.com"}, "Drive-Suite", "PINNED_DRIVE"),
@@ -752,6 +753,9 @@ def run_self_tests(sets: dict[str, set[tuple[int, str]]]) -> None:
         ({"domain": "cdn.bootcdn.net"}, "Direct-All", "DIRECT"),
         ({"domain": "feishu.cn"}, "Direct-All", "DIRECT"),
         ({"domain": "api.deepseek.com"}, "Direct-All", "DIRECT"),
+        ({"domain": "llm-sc2pmuqmt6mspt5x.cn-beijing.maas.aliyuncs.com", "process": "claude"}, "Direct-All", "DIRECT"),
+        ({"domain": "dashscope.aliyuncs.com", "process": "claude"}, "Direct-All", "DIRECT"),
+        ({"domain": "api.deepseek.com", "process": "claude"}, "Direct-All", "DIRECT"),
         ({"domain": "flomoapp.com"}, "Direct-All", "DIRECT"),
         ({"process": "RustDesk"}, "Direct-All", "DIRECT"),
         ({"process": "Feishu"}, "Direct-All", "DIRECT"),
