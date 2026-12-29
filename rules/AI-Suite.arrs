@@ -2,9 +2,9 @@
 # ID: AI-Suite
 # GENERATED-FOR: Anywhere 3.1+ Routing Rule Set
 # DESCRIPTION: ChatGPT / Claude / Gemini / Grok / Muse / Meta / AI 客户端进程统一专线
-# RULES: 633
-# EST-ZPAYLOAD-BYTES: 51173
-# TYPES: {"0": 84, "1": 44, "2": 492, "3": 5, "4": 8}
+# RULES: 635
+# EST-ZPAYLOAD-BYTES: 51255
+# TYPES: {"0": 84, "1": 44, "2": 494, "3": 5, "4": 8}
 
 name = AI · 专线
 routing = 0
@@ -602,6 +602,8 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, robinfrontend-pa.googleapis.com
 2, servd-anthropic-website.b-cdn.net
 2, server.codeium.com
+2, stitch.google.com
+2, stitch.googleapis.com
 2, stitch.withgoogle.com
 2, turn.livekit.cloud
 2, aicode.clients.google.com
