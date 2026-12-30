@@ -2,9 +2,9 @@
 # ID: Direct-All
 # GENERATED-FOR: Anywhere 3.1+ Routing Rule Set
 # DESCRIPTION: Apple 精细直连 / 党政教育 / 法学学术 / 高频应用 / 国内大模型与 CN 域名 IP
-# RULES: 13577
-# EST-ZPAYLOAD-BYTES: 502844
-# TYPES: {"0": 4165, "1": 1303, "2": 8075, "3": 8, "4": 26}
+# RULES: 13603
+# EST-ZPAYLOAD-BYTES: 503740
+# TYPES: {"0": 4165, "1": 1303, "2": 8101, "3": 8, "4": 26}
 
 name = 直连 · 国内与学术
 routing = 1
@@ -6083,6 +6083,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, aihuishou.com
 2, aiketour.com
 2, aiops.com
+2, aipage.cn
 2, aipage.com
 2, aipai.com
 2, aiqicha.cn
@@ -6210,6 +6211,12 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, allflow.cn
 2, allhistory.com
 2, alloyteam.com
+2, allsaints.group
+2, allsaints.site
+2, allsaints.tv
+2, allsaintsapp.cn
+2, allsaintsm.com
+2, allsaintsmusic.com
 2, allwinnertech.com
 2, allyes.com
 2, alookweb.com
@@ -6327,6 +6334,11 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, asklink.com
 2, asktug.com
 2, asmlink.cn
+2, asofme.cn
+2, asofme.com
+2, asofone.cn
+2, asofone.com
+2, asofone.xyz
 2, astral-vector.com
 2, asusrouter.com
 2, atatech.org
@@ -6398,6 +6410,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, baidupan.com
 2, baidupcs.com
 2, baidustatic.com
+2, baiduyijian.com
 2, baiduyuncdn.cn
 2, baiduyuncdn.com
 2, baiduyuncdn.net
@@ -6460,6 +6473,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, bce-cdn.com
 2, bce-cdn.net
 2, bcebos.com
+2, bcehost.com
 2, bcelive.com
 2, bcfmglobal.com
 2, bcvbw.com
@@ -6903,6 +6917,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, cczq.net
 2, cd120.com
 2, cd120.info
+2, cddyjy.com
 2, cdkeynogap.com
 2, cdn-apple.com
 2, cdn-go.cn
@@ -7077,6 +7092,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, cg3da.com
 2, cgames.com
 2, cgpeers.com
+2, cgsan.com
 2, cgws.com
 2, cgyouxi.com
 2, ch.com
@@ -7618,6 +7634,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, cydiabc.top
 2, cyol.com
 2, cyol.net
+2, cysuo.com
 2, cyts.com
 2, cyzone.cn
 2, cz88.net
@@ -7882,6 +7899,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, doubanio.com
 2, doubao-dev.com
 2, doubao.com
+2, doubao.link
 2, doubaoapps.com
 2, doubaocdn.com
 2, doubo03.com
@@ -9626,6 +9644,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, kcdnvip.com
 2, kcttpa.com
 2, kd100.com
+2, kdgalaxy.com
 2, kdocs.cn
 2, kdslife.com
 2, ke.com
@@ -10294,6 +10313,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, mingyuanyun.com
 2, minhangshi.com
 2, minimax.chat
+2, minimax.cn
 2, minimaxi.com
 2, minitiao.com
 2, mioffice.cn
@@ -10334,6 +10354,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, modelarts-maas.cn
 2, modelarts-maas.com
 2, modelers.cn
+2, modelscope.cn
 2, modernjs.cn
 2, moecat.best
 2, moedu.com
@@ -10933,6 +10954,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, qianuni.com
 2, qianwen.com
 2, qianwenai.com
+2, qianwenaiapi.com
 2, qianxin.com
 2, qianxincdn.com
 2, qianxuecloud.com
@@ -11748,6 +11770,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, tencentcloudapi.com
 2, tencentcloudclub.com
 2, tencentcloudcr.com
+2, tencentcloudmaas.com
 2, tencentcloudmarket.com
 2, tencentcloudns.com
 2, tencentcloudsec.com
@@ -11765,6 +11788,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, tencentelasticsearch.com
 2, tencentid.com
 2, tencentidentity.com
+2, tencentmaas.com
 2, tencentmiying.com
 2, tencentmusic.com
 2, tencentproxy.com
@@ -12948,6 +12972,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, yinxiang.com
 2, yinyuetai.com
 2, yinzhaowang.com
+2, yiqiaigc.com
 2, yiqianbao.com
 2, yiqifa.com
 2, yiqifa.org
@@ -13293,6 +13318,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, zjstv.com
 2, zjurl.cn
 2, zjxhedu.com
+2, zjxingyun.xin
 2, zjytxd.cn
 2, zjytxp.cn
 2, zjzs.net

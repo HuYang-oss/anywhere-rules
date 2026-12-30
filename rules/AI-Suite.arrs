@@ -2,9 +2,9 @@
 # ID: AI-Suite
 # GENERATED-FOR: Anywhere 3.1+ Routing Rule Set
 # DESCRIPTION: ChatGPT / Claude / Gemini / Grok / Muse / Meta / AI 客户端进程统一专线
-# RULES: 634
-# EST-ZPAYLOAD-BYTES: 51227
-# TYPES: {"0": 84, "1": 44, "2": 494, "3": 5, "4": 7}
+# RULES: 635
+# EST-ZPAYLOAD-BYTES: 51258
+# TYPES: {"0": 84, "1": 44, "2": 495, "3": 5, "4": 7}
 
 name = AI · 专线
 routing = 0
@@ -390,6 +390,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, gemma.ai
 2, generativeai.google
 2, genspark.ai
+2, google.ai
 2, grok.com
 2, grokbot.com
 2, grokipedia.com
