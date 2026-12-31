@@ -176,3 +176,68 @@
 2, siliconflow.cn
 2, hf-mirror.com
 2, npmmirror.com
+
+# === 6. A3 国内直连补漏（2027-01-01 试改，来源 Songxiaor anywhere-v5/sources/china）===
+# 支付/第三方支付（11-payments-banking.txt）
+2, lakala.com
+2, allinpay.com
+2, fuiou.com
+2, 99bill.com
+2, meituanpay.com
+2, alipaymo.com
+# 银行/证券（11-payments-banking.txt）——Jing 2027-01-01 拍板 14 条全收
+2, 95533.com
+2, 95555.com
+2, 95559.com
+2, 95561.com
+2, 95566.com
+2, 95568.com
+2, 95577.com
+2, 95580.com
+2, 95599.com
+2, 95511.com
+2, 95528.com
+2, bankofshanghai.com
+2, citics.com
+2, cmschina.com
+# 小程序/云开发（11-miniapps-messaging.txt）
+2, api.bspapp.com
+2, api.next.bspapp.com
+2, api-hz.cloudbasefunction.cn
+2, api.tcloudbasegateway.com
+2, normal.cloudstatic.cn
+2, u.object.cloudrun.cloudbaseapp.cn
+2, weimobcloud.com
+2, qqopenapp.com
+# 地图出行/生活（11-maps-travel-life.txt）
+2, luckincoffee.com
+2, chagee.com
+2, naixue.com
+2, metroman.cn
+2, etcp.cn
+2, huaxiaozhu.com
+2, xingchengzhidao.com
+2, zj96596.com
+# 云/CDN（11-cloud-cdn.txt）
+2, vod-qcloud.com
+2, tliveplay.com
+2, alipcdn.com
+2, iovip-z0.qiniuio.com
+2, iovip-z1.qiniuio.com
+2, iovip-z2.qiniuio.com
+2, iovip-cn-east-2.qiniuio.com
+# 高频应用（11-app-direct.txt / 11-general.txt）
+2, document-image.imubu.com
+2, tencentmeeting.com
+2, bitable.cn
+2, xianyu.com
+2, sunlogin.com
+2, uuremote.net
+2, samsclub.cn
+2, tesla.cn
+
+# === 7. A4 Apple 直连补漏（2027-01-01 试改，来源 apple/10-apple.txt）===
+2, apple-dns.cn
+2, apple-maps.cn
+2, apple-livephotoskit.com
+2, apzones.com

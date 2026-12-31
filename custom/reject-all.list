@@ -1,2 +1,17 @@
 # 拦截 · 净化 — 额外手动拦截规则补充
 # 说明：上游已自动拉取 Reject / Ads_AWAvenue / PCDN / Sukka reject-no-drop / sogouinput 及活跃模块 Reject 规则集。
+
+# === A5 广告子域（2027-01-01 试改，来源 Songxiaor 精选广告表 security/12-reject 等）===
+# 现在被父域直连盖住，进 Reject-All 后靠更深后缀生效
+2, ads.bilibili.com
+2, cm.bilibili.com
+2, ad.amap.com
+2, mercury.jd.com
+2, ad.weibo.com
+2, biz.weibo.com
+2, v.adx.baidu.com
+2, appcloud2.in.zhihu.com
+# mqtt.zhihu.com 为知乎长连接——Jing 2027-01-01 拍板拒绝
+2, mqtt.zhihu.com
+2, adash.man.aliyuncs.com
+2, tellapart.com

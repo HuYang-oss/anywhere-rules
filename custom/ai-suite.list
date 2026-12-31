@@ -21,3 +21,24 @@
 2, cohere.ai
 2, openrouter.ai
 2, groq.com
+
+# === A2 现有 AI 端点补漏（2027-01-01 试改，来源 Songxiaor anywhere-v5/sources）===
+# global/08-antigravity.txt
+2, antigravity-cli-auto-updater-974169037036.us-central1.run.app
+2, antigravity-hub-auto-updater-974169037036.us-central1.run.app
+# ai/01-gemini.txt（Vertex / Code Assist 端点）
+2, aiplatform.googleapis.com
+2, aiplatform.eu.rep.googleapis.com
+2, aiplatform.us.rep.googleapis.com
+2, aiplatform.mtls.googleapis.com
+2, businessaicode.googleapis.com
+2, businessaicode.eu.rep.googleapis.com
+2, businessaicode.us.rep.googleapis.com
+2, businessaicode.mtls.googleapis.com
+# ai/01-anthropic.txt（备用/服务域）
+2, anthropic-ai.com
+2, anthropic.services
+# ai/01-cursor-grok.txt（Cursor S3 下载桶，精确桶名）
+2, agent-stores.s3.amazonaws.com
+2, agent-stores.s3.us-east-1.amazonaws.com
+2, anysphere-binaries.s3.us-east-1.amazonaws.com
