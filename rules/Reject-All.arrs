@@ -2,9 +2,9 @@
 # ID: Reject-All
 # GENERATED-FOR: Anywhere 3.1+ Routing Rule Set
 # DESCRIPTION: 广告 / AWAvenue / PCDN / 搜狗隐私 / 活跃模块 Reject 提权收口 (含防误杀白名单)
-# RULES: 7557
-# EST-ZPAYLOAD-BYTES: 301803
-# TYPES: {"0": 39, "1": 4, "2": 7508, "3": 3, "4": 3}
+# RULES: 7560
+# EST-ZPAYLOAD-BYTES: 301861
+# TYPES: {"0": 39, "1": 4, "2": 7511, "3": 3, "4": 3}
 
 name = 拦截 · 净化
 routing = 2
@@ -4377,6 +4377,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, tecraccimk.com
 2, tek3shnfk.com
 2, telecome.cn
+2, tellapart.com
 2, telphiruq.com
 2, tempest22.top
 2, tempest33.com
@@ -5805,6 +5806,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, ad.51wnl-cq.com
 2, ad.51wnl.com
 2, ad.52av.one
+2, ad.amap.com
 2, ad.bobi.tw
 2, ad.bwton.com
 2, ad.byfuh.com
@@ -5839,6 +5841,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, ad.v3mh.com
 2, ad.walkgame.com
 2, ad.wappalyzer.com
+2, ad.weibo.com
 2, ad.wurangxian.top
 2, ad.ximalaya.com
 2, ad.xunkids.com
@@ -5908,6 +5911,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, ads-vp5.xhscdn.com
 2, ads.95516.com
 2, ads.adfunlink.com
+2, ads.bilibili.com
 2, ads.huan.tv
 2, ads.huantest.com
 2, ads.icloseli.cn
@@ -6148,6 +6152,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, bid.shanghailingye.cn
 2, bingads.microsoft.com
 2, biz.gexing.com
+2, biz.weibo.com
 2, bjs.faxingzhan.com
 2, bjuser.jpush.cn
 2, bm.h576.com
@@ -6220,6 +6225,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, click.oneplus.cn
 2, click4.chinaliftoff.io
 2, clog.miguvideo.com
+2, cm.bilibili.com
 2, cm.jd.com
 2, cmm.xmfish.com
 2, cn.bidushe.com
@@ -6698,6 +6704,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, mcdn.bilivideo.cn
 2, mcdn.bilivideo.com
 2, md.tvzhe.com
+2, mercury.jd.com
 2, metrics.icloud.com
 2, metrics.mzstatic.com
 2, metrika.yandex.ru
@@ -6734,6 +6741,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, mpb1.iteye.com
 2, mpcfg.fancydsp.com
 2, mps.wenkuzu.com
+2, mqtt.zhihu.com
 2, ms.cnbanbao.com
 2, msg-cmp.hismarttv.com
 2, mssdk.volces.com
@@ -7171,6 +7179,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, ad.winrar.com.cn
 2, ad4.sina.com.cn
 2, adash-emas.cn-hangzhou.aliyuncs.com
+2, adash.man.aliyuncs.com
 2, adashbc.ut.taobao.com
 2, adashx.m.taobao.com
 2, adashxgc.ut.taobao.com
@@ -7211,7 +7220,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, adsstatic.vivo.com.cn
 2, adstore-1252524079.file.myqcloud.com
 2, adstore-index-1252524079.file.myqcloud.com
-2, adstrategy.biz.weibo.com
 2, adtago.s3.amazonaws.com
 2, adui.tg.meitu.com
 2, adv.sec.miui.com
@@ -7248,6 +7256,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, api.newad.ifeng.com
 2, api.ssp.xcultur.com
 2, appcfg.v.qq.com
+2, appcloud2.in.zhihu.com
 2, apple.www.letv.com
 2, applog.lc.quark.cn
 2, applogapi.autohome.com.cn
@@ -7264,7 +7273,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, bootpreload.uve.weibo.com
 2, bootrealtime.uve.weibo.com
 2, brandadsstatic.vivo.com.cn
-2, brandvideo.biz.weibo.com
 2, browsercfg-drcn.cloud.dbankcloud.cn
 2, bun1.dayi.org.cn
 2, c-5uwzmx78pmca09x24aiux2euavx2ekwu.g00.msn.com
@@ -7276,7 +7284,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, cdn.iads.unitychina.cn
 2, cdn.ynuf.aliapp.org
 2, cfg.imtt.qq.com
-2, cheka.biz.weibo.com
 2, commdata.v.qq.com
 2, commercial.shouji.360.cn
 2, cpm.cm.kankan.com
@@ -7346,7 +7353,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, jquery.envi-met.com.cn
 2, js-ad.a.yximgs.com
 2, jun01.oss-cn-beijing.aliyuncs.com
-2, kadmimage.biz.weibo.com
 2, kdewa111.familydoctor.com.cn
 2, ks-p2p-v2.pull.yximgs.com
 2, ks-p2p.pull.yximgs.com
@@ -7411,13 +7417,10 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, sdapprecv.app.cntvwb.cn
 2, sdk.markmedia.com.cn
 2, sdk.mobads.adwangmai.com
-2, sdkaction.biz.weibo.com
 2, sdkapp.uve.weibo.com
-2, sdkclick.biz.weibo.com
 2, sdkclick.uve.weibo.com
 2, sdkconfig.ad.xiaomi.com
 2, sdkconfig.video.qq.com
-2, sdkmonitor.biz.weibo.com
 2, sentry.music.163.com
 2, shaquevip.oss-cn-zhangjiakou.aliyuncs.com
 2, shihuo-new.log.shihuocdn.cn
@@ -7467,6 +7470,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, union-record.oss-cn-zhangjiakou.aliyuncs.com
 2, union.china.com.cn
 2, union.eff.qq.com
+2, v.adx.baidu.com
 2, v1-ad.video.yximgs.com
 2, v1.log.moji.com
 2, v2-ad.video.yximgs.com
@@ -7475,7 +7479,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, vdapprecv.app.cntvwb.cn
 2, video.market.xiaomi.com
 2, video231.oss-cn-beijing.aliyuncs.com
-2, vs.biz.weibo.com
 2, wallpaper-1258344696.file.myqcloud.com
 2, watson.telemetry.microsoft.com
 2, wbapp.mobile.sina.cn

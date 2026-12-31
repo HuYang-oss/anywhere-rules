@@ -2,9 +2,9 @@
 # ID: AI-Suite
 # GENERATED-FOR: Anywhere 3.1+ Routing Rule Set
 # DESCRIPTION: ChatGPT / Claude / Gemini / Grok / Muse / Meta / AI 客户端进程统一专线
-# RULES: 635
-# EST-ZPAYLOAD-BYTES: 51258
-# TYPES: {"0": 84, "1": 44, "2": 495, "3": 5, "4": 7}
+# RULES: 650
+# EST-ZPAYLOAD-BYTES: 52111
+# TYPES: {"0": 84, "1": 44, "2": 510, "3": 5, "4": 7}
 
 name = AI · 专线
 routing = 0
@@ -146,7 +146,9 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, ai.studio
 2, algolia.net
 2, ant.dev
+2, anthropic-ai.com
 2, anthropic.com
+2, anthropic.services
 2, anthropic.team
 2, antigravity-unleash.goog
 2, antigravity.google
@@ -552,6 +554,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, ai.google.dev
 2, aicode.googleapis.com
 2, aida.googleapis.com
+2, aiplatform.googleapis.com
 2, aisandbox-pa.googleapis.com
 2, aistudio.google.com
 2, anthropic-com.ghost.io
@@ -562,6 +565,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, api.statsig.com
 2, appsgenaiserver-pa.googleapis.com
 2, bard.google.com
+2, businessaicode.googleapis.com
 2, cdn.growthbook.io
 2, cdn.usefathom.com
 2, chatgpt.livekit.cloud
@@ -607,15 +611,20 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, stitch.googleapis.com
 2, stitch.withgoogle.com
 2, turn.livekit.cloud
+2, agent-stores.s3.amazonaws.com
 2, aicode.clients.google.com
 2, aicode.clients6.google.com
+2, aiplatform.mtls.googleapis.com
 2, alkalicore-pa.clients.google.com
 2, alkalicore-pa.clients6.google.com
 2, alkalimakersuite-pa.clients.google.com
 2, alkalimakersuite-pa.clients6.google.com
+2, antigravity-cli-auto-updater-974169037036.us-central1.run.app
+2, antigravity-hub-auto-updater-974169037036.us-central1.run.app
 2, antigravity.static.usercontent.goog
 2, appsgenaiserver-pa.clients.google.com
 2, appsgenaiserver-pa.clients6.google.com
+2, businessaicode.mtls.googleapis.com
 2, daily-cloudcode-pa.sandbox.googleapis.com
 2, gateway.ai.cloudflare.com
 2, geminiweb-pa.clients.google.com
@@ -627,9 +636,15 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, server.self-serve.windsurf.com
 2, webchannel-alkalimakersuite-pa.clients.google.com
 2, webchannel-alkalimakersuite-pa.clients6.google.com
+2, agent-stores.s3.us-east-1.amazonaws.com
+2, aiplatform.eu.rep.googleapis.com
+2, aiplatform.us.rep.googleapis.com
 2, alkalimakersuiteapplets.pa.clients.google.com
 2, alkalimakersuiteapplets.pa.clients6.google.com
 2, anthropic.com.cdn.cloudflare.net
+2, anysphere-binaries.s3.us-east-1.amazonaws.com
+2, businessaicode.eu.rep.googleapis.com
+2, businessaicode.us.rep.googleapis.com
 2, http-intake.logs.us5.datadoghq.com
 2, openai.com.cdn.cloudflare.net
 2, openaiassets.blob.core.windows.net

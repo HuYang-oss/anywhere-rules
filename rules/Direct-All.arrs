@@ -2,9 +2,9 @@
 # ID: Direct-All
 # GENERATED-FOR: Anywhere 3.1+ Routing Rule Set
 # DESCRIPTION: Apple 精细直连 / 党政教育 / 法学学术 / 高频应用 / 国内大模型与 CN 域名 IP
-# RULES: 13609
-# EST-ZPAYLOAD-BYTES: 503933
-# TYPES: {"0": 4165, "1": 1303, "2": 8107, "3": 8, "4": 26}
+# RULES: 13664
+# EST-ZPAYLOAD-BYTES: 505903
+# TYPES: {"0": 4165, "1": 1303, "2": 8162, "3": 8, "4": 26}
 
 name = 直连 · 国内与学术
 routing = 1
@@ -5960,12 +5960,23 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, 95504.net
 2, 95504test.com
 2, 95508.com
+2, 95511.com
 2, 95516.com
 2, 95516.net
+2, 95528.com
 2, 9553.com
+2, 95533.com
+2, 95555.com
+2, 95559.com
+2, 95561.com
+2, 95566.com
+2, 95568.com
+2, 95577.com
+2, 95580.com
 2, 95588.com
 2, 95598.cn
 2, 95598pay.com
+2, 95599.com
 2, 95ykf.com
 2, 962.net
 2, 96225.com
@@ -5977,6 +5988,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, 998.com
 2, 998tool.com
 2, 999d.com
+2, 99bill.com
 2, 99danji.com
 2, 99fund.com
 2, 99jiasu.net
@@ -6175,8 +6187,10 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, alipaydev.com
 2, alipaydns.com
 2, alipaylog.com
+2, alipaymo.com
 2, alipayobjects.com
 2, alipayplus.com
+2, alipcdn.com
 2, aliplus.com
 2, aliresearch.com
 2, alisoft.com
@@ -6210,6 +6224,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, allday.work
 2, allflow.cn
 2, allhistory.com
+2, allinpay.com
 2, alloyteam.com
 2, allsaints.group
 2, allsaints.site
@@ -6306,8 +6321,11 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, appinn.com
 2, appjiagu.com
 2, apple-cloudkit.com
+2, apple-dns.cn
 2, apple-dns.net
+2, apple-livephotoskit.com
 2, apple-mapkit.com
+2, apple-maps.cn
 2, apple.co
 2, apple.com
 2, applogcdn.com
@@ -6318,6 +6336,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, appsimg.com
 2, appstore.com
 2, appvipshop.com
+2, apzones.com
 2, aqara.cn
 2, arcaea.cn
 2, arco.design
@@ -6445,6 +6464,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, bankcomm.cn
 2, bankcomm.com
 2, bankofchina.com
+2, bankofshanghai.com
 2, banmaaike.com
 2, banxiaoer.com
 2, banxiaoer.net
@@ -6620,6 +6640,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, bisheng.cn
 2, bishengcompiler.cn
 2, bishijie.com
+2, bitable.cn
 2, bitauto.com
 2, bitautoimg.com
 2, bitecoin.com
@@ -7098,6 +7119,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, cgyouxi.com
 2, ch.com
 2, chachaba.com
+2, chagee.com
 2, chaindd.com
 2, chainedbox.com
 2, chainnode.com
@@ -7257,6 +7279,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, citiccapital.com
 2, citiciam.com
 2, citicifh.com
+2, citics.com
 2, citicsf.com
 2, city8.com
 2, ciweimao.com
@@ -7403,6 +7426,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, cmpassport.com
 2, cmpay.com
 2, cmread.com
+2, cmschina.com
 2, cmvideo.cn
 2, cnanzhi.com
 2, cnb.cool
@@ -8123,6 +8147,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, et0731.com
 2, et8.org
 2, etao.com
+2, etcp.cn
 2, ets100.com
 2, eudic.net
 2, eufycn.com
@@ -8384,6 +8409,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, fsphere.cn
 2, ftfund.com
 2, fugetech.com
+2, fuiou.com
 2, fun.tv
 2, funcdn.com
 2, functiongraph.run
@@ -8948,6 +8974,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, huaweistatic.com
 2, huaweiyun.cn
 2, huaweiyun.com
+2, huaxiaozhu.com
 2, huaxiong.com
 2, huayingsc.com
 2, huazhu.com
@@ -9834,6 +9861,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, laiqukankan.com
 2, laiwang.com
 2, laiyagushi.com
+2, lakala.com
 2, lancdn.com
 2, landian.news
 2, landian.vip
@@ -10077,6 +10105,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, lu.com
 2, lu1da.cn
 2, lubiao.wiki
+2, luckincoffee.com
 2, luckincoffeecdn.com
 2, luckyair.net
 2, luckysf.net
@@ -10240,6 +10269,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, meitu.com
 2, meituan.com
 2, meituan.net
+2, meituanpay.com
 2, meitudata.com
 2, meitustat.com
 2, meituxiuxiu.com
@@ -10256,6 +10286,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, metalrevolution.com
 2, metaso.cn
 2, metax-tech.com
+2, metroman.cn
 2, mfcteda.com
 2, mfk.com
 2, mfuns.cn
@@ -10496,6 +10527,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, n0q.cn
 2, nadianshi.com
 2, nagcloudcs.com
+2, naixue.com
 2, naixuecha.com
 2, nalrer.cn
 2, namiso.com
@@ -11056,6 +11088,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, qqmra.cn
 2, qqmra.com
 2, qqmusic.com
+2, qqopenapp.com
 2, qqrizhi.com
 2, qqshuoshuo.com
 2, qqtf.com
@@ -11185,6 +11218,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, saibo.com
 2, saicmobility.com
 2, samasty.com
+2, samsclub.cn
 2, samsungcloudcn.com
 2, sandai.net
 2, sanguosha.cn
@@ -11567,6 +11601,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, suningestate.com
 2, suningholdings.com
 2, sunlife-everbright.com
+2, sunlogin.com
 2, sunlogin.net
 2, sunrocks.cn
 2, sunrtb.com
@@ -11795,6 +11830,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, tencentid.com
 2, tencentidentity.com
 2, tencentmaas.com
+2, tencentmeeting.com
 2, tencentmiying.com
 2, tencentmusic.com
 2, tencentproxy.com
@@ -11811,6 +11847,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, tenpay.com
 2, tenpayglobal.com
 2, tenxcloud.com
+2, tesla.cn
 2, tesoon.com
 2, test-cignacmb.com
 2, testmeet.cn
@@ -11904,6 +11941,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, tlgslb.com
 2, tlivecdn.com
 2, tlivemcdn.com
+2, tliveplay.com
 2, tlivepush.com
 2, tlivesource.com
 2, tm2a8.cn
@@ -12190,6 +12228,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, useso.com
 2, uslk.net
 2, uucl.vip
+2, uuremote.net
 2, uuu9.com
 2, uwtmy.cn
 2, uyunad.com
@@ -12282,6 +12321,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, vnet.cn
 2, vo6z2.cn
 2, vobao.com
+2, vod-qcloud.com
 2, vodtcbk.com
 2, voicecloud.cn
 2, vol1.cn
@@ -12509,6 +12549,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, weilaiyunxiao.com
 2, weiling.cn
 2, weimob.com
+2, weimobcloud.com
 2, weimobdc.com
 2, weiphone.net
 2, weishi.com
@@ -12731,6 +12772,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, xiangrikuisite.com
 2, xianjiqun.com
 2, xiankabao.com
+2, xianyu.com
 2, xiaoaiassist.com
 2, xiaoaisound.com
 2, xiaobaixitong.com
@@ -12805,6 +12847,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, xinchacha.com
 2, xinchong.com
 2, xindong.com
+2, xingchengzhidao.com
 2, xingjiesj.com
 2, xingtan001.com
 2, xingtu.cn
@@ -13312,6 +13355,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, zixiaomao.com
 2, zixuntop.com
 2, ziyrta.com
+2, zj96596.com
 2, zjbyte.cn
 2, zjbyte.com
 2, zjbyte.net
@@ -13415,9 +13459,12 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, alt7-mtalk.google.com
 2, alt8-mtalk.google.com
 2, analytics.strava.com
+2, api-hz.cloudbasefunction.cn
 2, api.alibabacloud.com
 2, api.blipsandchitz.me
+2, api.bspapp.com
 2, api.goodnotescloud.com
+2, api.tcloudbasegateway.com
 2, app.adjust.com
 2, app.appsflyer.com
 2, assets.msn.cn
@@ -13439,6 +13486,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, dl.google.com
 2, dl.pinyuncloud.com
 2, dl.ubnt.com
+2, document-image.imubu.com
 2, download.parallels.cn
 2, download.windowsupdate.com
 2, end-api.shallow.ink
@@ -13447,6 +13495,10 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, i.dell.com
 2, injections.adguard.org
 2, instant.arubanetworks.com
+2, iovip-cn-east-2.qiniuio.com
+2, iovip-z0.qiniuio.com
+2, iovip-z1.qiniuio.com
+2, iovip-z2.qiniuio.com
 2, izattime.qcomgeo2.com
 2, jiasu.bohe.com
 2, kms.03k.org
@@ -13459,6 +13511,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, mtalk.google.com
 2, mtr.bj.cn
 2, news.yxrb.net
+2, normal.cloudstatic.cn
 2, ocsp.digicert.com
 2, ocsp.globalsign.com
 2, ocsp2.globalsign.com
@@ -13504,6 +13557,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, 30.172.in-addr.arpa
 2, 31.172.in-addr.arpa
 2, aod.itunes.apple.com
+2, api.next.bspapp.com
 2, api.smoot.apple.cn
 2, cn-ssl.ls.apple.com
 2, cn.download.nvidia.com
@@ -13575,6 +13629,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, swcatalog-cdn.apple.com.akadns.net
 2, swdist.apple.com.akadns.net
 2, swscan-cdn.apple.com.akadns.net
+2, u.object.cloudrun.cloudbaseapp.cn
 2, updates-http.cdn-apple.com.akadns.net
 2, valid.origin-apple.com.akadns.net
 2, weather-data.apple.com.akadns.net

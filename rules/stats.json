@@ -1,28 +1,28 @@
 {
-  "generated_at": "2026-12-31 09:40:16 +0800",
+  "generated_at": "2027-01-01 02:55:44 +0800",
   "cloudkit_hard_limit": 900000,
   "cloudkit_safe_limit": 750000,
   "sets": {
     "AI-Suite": {
       "name": "AI · 专线",
       "routing": 0,
-      "raw_merged_count": 658,
+      "raw_merged_count": 673,
       "conflict_dedup_removed": 0,
       "trie_suffix_pruned": 16,
       "cidr_collapsed": 2,
-      "final_rules": 635,
+      "final_rules": 650,
       "types": {
         "0": 84,
         "1": 44,
-        "2": 495,
+        "2": 510,
         "3": 5,
         "4": 7
       },
-      "file_bytes": 39937,
+      "file_bytes": 40520,
       "icon_light_bytes": 9189,
       "icon_dark_bytes": 10720,
-      "est_zpayload_bytes": 51258,
-      "cloudkit_headroom_bytes": 848742
+      "est_zpayload_bytes": 52111,
+      "cloudkit_headroom_bytes": 847889
     },
     "Drive-Suite": {
       "name": "网盘 · Google Drive",
@@ -64,44 +64,44 @@
     "Reject-All": {
       "name": "拦截 · 净化",
       "routing": 2,
-      "raw_merged_count": 7777,
+      "raw_merged_count": 7788,
       "conflict_dedup_removed": 2,
-      "trie_suffix_pruned": 210,
+      "trie_suffix_pruned": 218,
       "cidr_collapsed": 1,
-      "final_rules": 7557,
+      "final_rules": 7560,
       "types": {
         "0": 39,
         "1": 4,
-        "2": 7508,
+        "2": 7511,
         "3": 3,
         "4": 3
       },
-      "file_bytes": 165911,
+      "file_bytes": 165915,
       "icon_light_bytes": 10452,
       "icon_dark_bytes": 9719,
-      "est_zpayload_bytes": 301803,
-      "cloudkit_headroom_bytes": 598197
+      "est_zpayload_bytes": 301861,
+      "cloudkit_headroom_bytes": 598139
     },
     "Direct-All": {
       "name": "直连 · 国内与学术",
       "routing": 1,
-      "raw_merged_count": 15077,
-      "conflict_dedup_removed": 207,
-      "trie_suffix_pruned": 1008,
+      "raw_merged_count": 15132,
+      "conflict_dedup_removed": 209,
+      "trie_suffix_pruned": 1006,
       "cidr_collapsed": 252,
-      "final_rules": 13609,
+      "final_rules": 13664,
       "types": {
         "0": 4165,
         "1": 1303,
-        "2": 8107,
+        "2": 8162,
         "3": 8,
         "4": 26
       },
-      "file_bytes": 259120,
+      "file_bytes": 260100,
       "icon_light_bytes": 9713,
       "icon_dark_bytes": 9751,
-      "est_zpayload_bytes": 503933,
-      "cloudkit_headroom_bytes": 396067
+      "est_zpayload_bytes": 505903,
+      "cloudkit_headroom_bytes": 394097
     },
     "Global-Proxy": {
       "name": "代理 · 国际补充",
