@@ -2,9 +2,9 @@
 # ID: Reject-All
 # GENERATED-FOR: Anywhere 3.1+ Routing Rule Set
 # DESCRIPTION: 广告 / AWAvenue / PCDN / 搜狗隐私 / 活跃模块 Reject 提权收口 (含防误杀白名单)
-# RULES: 7546
-# EST-ZPAYLOAD-BYTES: 301364
-# TYPES: {"0": 39, "1": 4, "2": 7497, "3": 3, "4": 3}
+# RULES: 7557
+# EST-ZPAYLOAD-BYTES: 301803
+# TYPES: {"0": 39, "1": 4, "2": 7508, "3": 3, "4": 3}
 
 name = 拦截 · 净化
 routing = 2
@@ -2678,7 +2678,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, jia183d6v.com
 2, jiaopei.com
 2, jieshengsz.com
-2, jiguang.cn
 2, jiubuhua.com
 2, jixgkxfhfp.icu
 2, jiz4pa4hu.com
@@ -2704,7 +2703,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, jp532fdo5.com
 2, jpgupp8mi.com
 2, jptifzvqhanvha.com
-2, jpush.cn
 2, jpush.io
 2, jpzbjh.icu
 2, jq5ls14m0.com
@@ -6151,6 +6149,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, bingads.microsoft.com
 2, biz.gexing.com
 2, bjs.faxingzhan.com
+2, bjuser.jpush.cn
 2, bm.h576.com
 2, bmjs.xzw.com
 2, boardx.huanqiu.com
@@ -6205,6 +6204,8 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, cdnjs.hro-cosmetics.com
 2, cdnjs.mopair-erm.net
 2, cdnjs.z-face.cn
+2, ce3e75d5-ipv6.jpush.cn
+2, ce3e75d5.jpush.cn
 2, cee1.iteye.com
 2, cf-ads.pinger.com
 2, chat.bilibili.com
@@ -6233,6 +6234,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, collect.kugou.com
 2, conf.hpplay.cn
 2, config.chsmarttv.com
+2, config.jpush.cn
 2, counter.kingsoft.com
 2, counter.ksosoft.com
 2, cp.7y7.com
@@ -6527,6 +6529,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, ii1.chajiaotong.com
 2, iia1.pikacn.com
 2, im-x.jd.com
+2, im64.jpush.cn
 2, image-ad.sm.cn
 2, image.hpplay.cn
 2, images8.gaotie.cn
@@ -6850,6 +6853,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, rpt.hpplay.cn
 2, rqd.qq.com
 2, rtb.adxsenmeng.com
+2, s.jpush.cn
 2, s.zixuntop.com
 2, s1.dugoogle.com
 2, s1.hanlinzhijia.com
@@ -6897,6 +6901,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, shili.wanyx.com
 2, shouji.sogou.com
 2, shzzzz.dftoutiao.com
+2, sis-ipv6.jpush.cn
 2, skdisplay.jd.com
 2, sky.dunsuan.com
 2, sl.hpplay.cn
@@ -6911,6 +6916,8 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, ss.ting55.com
 2, ssb.ah499.com
 2, ssgg.chazidian.com
+2, ssp-sdk-api.jiguang.cn
+2, ssp-sdk-status.jiguang.cn
 2, ssp.21ic.com
 2, ssp.hinet.net
 2, ssp.kdnet.net
@@ -6927,6 +6934,8 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, static.wjxcdn.com
 2, statichf.shihuocdn.cn
 2, statics.woozooo.com
+2, stats-ipv6.jpush.cn
+2, stats.jpush.cn
 2, stats.wp.com
 2, stsdk.vivoglobal.com
 2, stun.douyucdn.cn
@@ -6986,6 +6995,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, tracker.gitee.com
 2, tracking.miui.com
 2, tracklog.58.com
+2, tsis.jpush.cn
 2, tstatic.66mobi.com
 2, tt.biquge.la
 2, tt123.eastday.com
@@ -7029,6 +7039,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, uranus.jd.com
 2, usejj.makepolo.cn
 2, usejj.wangkl.com
+2, user.jpush.cn
 2, utoken.umeng.com
 2, uu1.3gu.com
 2, v.110route.cn

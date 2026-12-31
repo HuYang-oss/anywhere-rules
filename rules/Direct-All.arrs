@@ -2,9 +2,9 @@
 # ID: Direct-All
 # GENERATED-FOR: Anywhere 3.1+ Routing Rule Set
 # DESCRIPTION: Apple 精细直连 / 党政教育 / 法学学术 / 高频应用 / 国内大模型与 CN 域名 IP
-# RULES: 13603
-# EST-ZPAYLOAD-BYTES: 503740
-# TYPES: {"0": 4165, "1": 1303, "2": 8101, "3": 8, "4": 26}
+# RULES: 13609
+# EST-ZPAYLOAD-BYTES: 503933
+# TYPES: {"0": 4165, "1": 1303, "2": 8107, "3": 8, "4": 26}
 
 name = 直连 · 国内与学术
 routing = 1
@@ -6883,6 +6883,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, carnoc.com
 2, cas.cn
 2, casarte.com
+2, cass.cn
 2, cbinews.com
 2, cbjq.com
 2, cbn.cn
@@ -8075,6 +8076,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, eefcdn.com
 2, eefocus.com
 2, eeyy.com
+2, effirst.com
 2, eflycloud.com
 2, egsea.com
 2, ehaier.com
@@ -9432,6 +9434,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, jiemeng8.com
 2, jiemian.com
 2, jigecili.com
+2, jiguang.cn
 2, jike.city
 2, jikecdn.com
 2, jikeiot.cloud
@@ -9533,6 +9536,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, joying.com
 2, jpmorganchina.com
 2, jpopsuki.eu
+2, jpush.cn
 2, jpushoa.com
 2, jrjimg.cn
 2, jsbc.com
@@ -10561,6 +10565,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, nga.cn
 2, ngabbs.com
 2, ngacn.cc
+2, ngarihealth.com
 2, nia-teams.com
 2, nic.xin
 2, nicaifu.com
@@ -10715,6 +10720,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAAAXNSR0IArs4c6QAAAERl
 2, orpheus.network
 2, osapublishing.org
 2, osbdf.com
+2, oschina.cn
 2, oschina.net
 2, osgeo.cn
 2, oshwhub.com
